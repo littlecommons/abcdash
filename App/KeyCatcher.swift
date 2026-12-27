@@ -5,6 +5,8 @@ import SwiftUI
 /// field there is nothing to paste into, autocorrect or predict.
 struct KeyCatcher: UIViewRepresentable {
     let isActive: Bool
+    /// Change this to ask for the keyboard again, in case something else took it away.
+    let focusRequest: Int
     let onKey: (_ text: String, _ time: ContinuousClock.Instant, _ externalKeyboard: Bool) -> Void
 
     func makeUIView(context: Context) -> KeyView { KeyView() }
@@ -12,16 +14,27 @@ struct KeyCatcher: UIViewRepresentable {
     func updateUIView(_ view: KeyView, context: Context) {
         view.onKey = onKey
         view.isActive = isActive
+        // Changing focus in the middle of a SwiftUI update isn't safe, so wait for the next turn.
+        Task { view.updateFocus() }
     }
 
     final class KeyView: UIView, UIKeyInput {
         var onKey: (String, ContinuousClock.Instant, Bool) -> Void = { _, _, _ in }
-        var isActive = false {
-            didSet {
-                guard isActive != oldValue else { return }
-                // Changing focus in the middle of a SwiftUI update isn't safe, so wait for the next turn.
-                Task { updateFocus() }
-            }
+        var isActive = false
+
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            // Game Center's own screens can live in another window. Take the keyboard back after them.
+            NotificationCenter.default.addObserver(
+                self, selector: #selector(windowBecameKey), name: UIWindow.didBecomeKeyNotification, object: nil
+            )
+        }
+
+        @available(*, unavailable)
+        required init?(coder: NSCoder) { fatalError("Not used") }
+
+        @objc private func windowBecameKey(_ notification: Notification) {
+            if notification.object as? UIWindow === window { updateFocus() }
         }
 
         override var canBecomeFirstResponder: Bool { true }
@@ -31,8 +44,8 @@ struct KeyCatcher: UIViewRepresentable {
             updateFocus()
         }
 
-        private func updateFocus() {
-            guard window != nil else { return }
+        func updateFocus() {
+            guard window != nil, isActive != isFirstResponder else { return }
             if isActive { becomeFirstResponder() } else { resignFirstResponder() }
         }
 

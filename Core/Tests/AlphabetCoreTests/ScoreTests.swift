@@ -130,6 +130,23 @@ private final class FakeGameCenter: ScoreSender {
         #expect(gameCenter.sent == [420, 420] && store.pending(for: .noSpaces) == nil)
     }
 
+    @Test func connectionDroppingAndReturningDuringAFailedSendIsNotMissed() async {
+        let sync = LeaderboardSync(store: store, sender: gameCenter)
+        sync.isOnline = true
+        store.save(420, for: .noSpaces)
+        gameCenter.refuses = true
+        gameCenter.duringSend = { [gameCenter] in
+            sync.isOnline = false
+            #expect(sync.status(for: .noSpaces) == .offline)
+            sync.isOnline = true
+            // The first send still fails. The one after it works.
+            gameCenter.duringSend = { gameCenter.refuses = false }
+        }
+        sync.sendWaiting()
+        await settle()
+        #expect(gameCenter.sent == [420, 420] && store.pending(for: .noSpaces) == nil)
+    }
+
     @Test func waitsForSignInAndSurvivesARelaunch() async {
         gameCenter.isSignedIn = false
         store.save(420, for: .noSpaces)

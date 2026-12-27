@@ -52,7 +52,7 @@ private struct LetterKey: View {
             .font(.system(size: 30, weight: state == .upcoming ? .medium : .bold, design: .rounded))
             .foregroundStyle(color)
             .frame(width: 44)
-            .frame(minHeight: 38, idealHeight: 44, maxHeight: 54)
+            .frame(minHeight: 38, idealHeight: 38, maxHeight: 54)
             .background {
                 if state == .next {
                     RoundedRectangle(cornerRadius: 12).fill(.accent)

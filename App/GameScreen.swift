@@ -8,6 +8,7 @@ struct GameScreen: View {
 
     @Environment(\.scenePhase) private var scenePhase
     @State private var showsLeaderboard = false
+    @State private var focusRequest = 0
 
     var body: some View {
         ViewThatFits(in: .vertical) {
@@ -16,19 +17,26 @@ struct GameScreen: View {
             ScrollView {
                 GameLayout(game: game, sync: sync, showsLeaderboard: $showsLeaderboard)
             }
+            .scrollDismissesKeyboard(.never)
         }
         // Text grows a lot, but stops before it would push the letters behind the keyboard.
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .frame(maxWidth: 560)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
-            KeyCatcher(isActive: !showsLeaderboard && scenePhase != .background) { text, time, external in
+            KeyCatcher(
+                isActive: !showsLeaderboard && scenePhase != .background, focusRequest: focusRequest
+            ) { text, time, external in
                 game.type(text, at: time, externalKeyboard: external)
             }
             .accessibilityHidden(true)
         }
         .background(.canvas)
-        .sheet(isPresented: $showsLeaderboard) {
+        // Tapping anywhere brings the keyboard back if it ever goes away.
+        .contentShape(.rect)
+        .simultaneousGesture(TapGesture().onEnded { focusRequest += 1 })
+        .onChange(of: scenePhase) { focusRequest += 1 }
+        .sheet(isPresented: $showsLeaderboard, onDismiss: { focusRequest += 1 }) {
             LeaderboardSheet(mode: game.mode, sync: sync, gameCenter: gameCenter)
         }
         .sensoryFeedback(.impact(weight: .light), trigger: game.totalMistakes)
@@ -120,7 +128,7 @@ private struct RunTimer: View {
         TimelineView(.animation(paused: startedAt == nil)) { _ in
             let time = startedAt.map { (ContinuousClock.now - $0).wholeHundredths } ?? finalTime
             Text(secondsText(time))
-                .font(.system(size: min(size, 96), weight: .bold, design: .rounded))
+                .font(.system(size: min(size, 74), weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
@@ -179,9 +187,9 @@ private struct ScoreLine: View {
         return switch status {
         case .nothingWaiting: Text("Sent to the leaderboard")
         case .sending: Text("Sending to the leaderboard…")
-        case .offline: Text("Saved. It will be sent when you’re online")
-        case .signedOut: Text("Saved. Sign in from the leaderboard to rank")
-        case .failed: Text("Saved. It will be sent later")
+        case .offline: Text("Waiting for a connection to send")
+        case .signedOut: Text("Sign in from the leaderboard to rank")
+        case .failed: Text("Couldn’t send yet. It will try again later")
         }
     }
 }
@@ -210,7 +218,7 @@ private struct BottomLine: View {
                     }
                 }
             } else if isRunning {
-                MistakeCount(mistakes: mistakes)
+                if mistakes > 0 { MistakeCount(mistakes: mistakes) }
             } else {
                 Text(mode == .spaces ? "Type A to start, with a space between letters" : "Type A to start")
                     .multilineTextAlignment(.center)

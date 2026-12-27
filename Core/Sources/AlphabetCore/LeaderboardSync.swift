@@ -22,6 +22,8 @@ public final class LeaderboardSync {
 
     private var sending: Set<Mode> = []
     private var failed: Set<Mode> = []
+    /// Modes that got a new reason to send while a send was already on its way.
+    @ObservationIgnored private var sendAgain: Set<Mode> = []
     /// `ScoreStore` isn't observable, so this mirrors which modes have a time waiting.
     private var waiting: Set<Mode>
     @ObservationIgnored private let store: ScoreStore
@@ -35,8 +37,8 @@ public final class LeaderboardSync {
 
     public func status(for mode: Mode) -> Status {
         if !waiting.contains(mode) { return .nothingWaiting }
-        if sending.contains(mode) { return .sending }
         if !isOnline { return .offline }
+        if sending.contains(mode) { return .sending }
         if !sender.isSignedIn { return .signedOut }
         return failed.contains(mode) ? .failed : .sending
     }
@@ -45,7 +47,11 @@ public final class LeaderboardSync {
     public func sendWaiting() {
         for mode in Mode.allCases {
             if store.pending(for: mode) != nil { waiting.insert(mode) }
-            guard waiting.contains(mode), !sending.contains(mode), sender.isSignedIn else { continue }
+            guard waiting.contains(mode), sender.isSignedIn else { continue }
+            guard !sending.contains(mode) else {
+                sendAgain.insert(mode)
+                continue
+            }
             sending.insert(mode)
             failed.remove(mode)
             Task { await send(mode) }
@@ -55,6 +61,7 @@ public final class LeaderboardSync {
     private func send(_ mode: Mode) async {
         // Loops because a better run can finish, or the connection can return, during a send.
         while let time = store.pending(for: mode) {
+            sendAgain.remove(mode)
             let startedOnline = isOnline
             var accepted = true
             do {
@@ -66,7 +73,7 @@ public final class LeaderboardSync {
             // has been accepted with a connection. Sending a time twice is harmless.
             if startedOnline && isOnline && accepted {
                 store.markSent(time, for: mode)
-            } else if startedOnline || !isOnline {
+            } else if !sendAgain.contains(mode) {
                 if !accepted { failed.insert(mode) }
                 break
             }

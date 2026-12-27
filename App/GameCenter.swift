@@ -44,18 +44,23 @@ final class GameCenter: ScoreSender {
         let (mine, top, _) = try await board.loadEntries(
             for: .global, timeScope: .allTime, range: NSRange(location: 1, length: 50)
         )
-        var entries = top.map(entry)
-        if let mine, !entries.contains(where: \.isMe) { entries.append(entry(mine)) }
+        // Match on more than the player ID, which Game Center doesn't always report the same way.
+        let myIndex = mine.flatMap { mine in
+            top.firstIndex { $0.player == mine.player || $0.player.gamePlayerID == mine.player.gamePlayerID }
+                ?? top.firstIndex { $0.rank == mine.rank && $0.score == mine.score }
+        }
+        var entries = top.enumerated().map { entry($0.element, isMe: $0.offset == myIndex) }
+        if let mine, myIndex == nil { entries.append(entry(mine, isMe: true)) }
         return entries
     }
 
-    private func entry(_ entry: GKLeaderboard.Entry) -> Entry {
+    private func entry(_ entry: GKLeaderboard.Entry, isMe: Bool) -> Entry {
         Entry(
-            id: entry.player.gamePlayerID,
+            id: isMe ? "me" : entry.player.gamePlayerID,
             rank: entry.rank,
             name: entry.player.displayName,
             hundredths: entry.score,
-            isMe: entry.player == GKLocalPlayer.local
+            isMe: isMe
         )
     }
 

@@ -1,0 +1,38 @@
+# Abecedash
+
+An iPhone game about how fast you can type the alphabet. Two modes: without spaces (`abc…`) and with
+a space between letters (`a b c …`). It works fully offline and ranks times on Game Center.
+
+"Abecedash" is a working name. See "Changing the name" below.
+
+- Rules and design: [docs/design-spec.md](docs/design-spec.md)
+- Decisions, checks and known limits: [docs/review.md](docs/review.md)
+- App Store Connect steps: [AppStore/setup.md](AppStore/setup.md)
+
+## Run it on your iPhone
+1. Open `Abecedash.xcodeproj` in Xcode.
+2. Connect the iPhone, choose it as the run destination and press Run.
+
+## Layout
+| Path | Purpose |
+| --- | --- |
+| `Core/` | The rules, timing, personal bests and send queue, with tests. No interface or network code. |
+| `App/` | The screens, the keyboard input and Game Center (`GameCenter.swift` only). |
+| `App/Snapshots.swift` | Debug builds only. Saves pictures of each state. |
+| `generate_project.py` | Rebuilds the Xcode project. Run it after adding a file or changing a build setting. |
+| `tools/make_icon.swift` | Draws the app icon and the leaderboard images. |
+
+## Checks
+```sh
+swift test --package-path Core
+```
+```sh
+xcodebuild -project Abecedash.xcodeproj -scheme Abecedash -destination 'generic/platform=iOS' -derivedDataPath "$TMPDIR/abecedash" CODE_SIGNING_ALLOWED=NO build
+```
+
+## Changing the name
+- The name under the icon: `INFOPLIST_KEY_CFBundleDisplayName` in `generate_project.py`, then run it.
+- The bundle ID (`com.matiasmoran.Abecedash`) can change until the app is registered in App Store Connect.
+- The leaderboard IDs don't contain the name, so they can stay as they are.
+
+There are no third-party dependencies, accounts, ads or analytics.

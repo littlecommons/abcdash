@@ -74,6 +74,7 @@ for name in ("Debug", "Release"):
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.word-games",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
+        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait",
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",

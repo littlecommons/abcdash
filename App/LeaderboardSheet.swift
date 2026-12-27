@@ -8,6 +8,7 @@ struct LeaderboardSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var mode: Mode
     @State private var content = Content.loading
+    @State private var retries = 0
 
     init(mode: Mode, sync: LeaderboardSync, gameCenter: GameCenter) {
         _mode = State(initialValue: mode)
@@ -24,12 +25,13 @@ struct LeaderboardSheet: View {
     private struct LoadKey: Equatable {
         let mode: Mode
         let isOnline, isSignedIn, hasUnsentTime: Bool
+        let retries: Int
     }
 
     var body: some View {
         NavigationStack {
             LeaderboardContent(content: content, signInScreen: gameCenter.signInScreen) {
-                Task { await load() }
+                retries += 1
             }
             .foregroundStyle(.ink, .quiet)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -57,7 +59,7 @@ struct LeaderboardSheet: View {
     private var loadKey: LoadKey {
         LoadKey(
             mode: mode, isOnline: sync.isOnline, isSignedIn: gameCenter.isSignedIn,
-            hasUnsentTime: sync.status(for: mode) != .nothingWaiting
+            hasUnsentTime: sync.status(for: mode) != .nothingWaiting, retries: retries
         )
     }
 
