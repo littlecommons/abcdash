@@ -1,0 +1,87 @@
+import Foundation
+import Observation
+
+/// The state behind the game screen.
+@MainActor
+@Observable
+public final class Game {
+    /// What to show after Z.
+    public struct Finish: Equatable, Sendable {
+        public let result: RunResult
+        /// The best time before this run.
+        public let previousBest: Int?
+        /// Set when the run was timed but isn't saved or ranked.
+        public let rejection: RunResult.Rejection?
+
+        public var isNewBest: Bool {
+            rejection == nil && result.hundredths < previousBest ?? .max
+        }
+    }
+
+    public private(set) var run: AlphabetRun
+    public private(set) var finish: Finish?
+    public private(set) var best: Int?
+    /// Only ever goes up, so the screen can react to each mistake and not to a reset.
+    public private(set) var totalMistakes = 0
+
+    @ObservationIgnored private let store: ScoreStore
+    @ObservationIgnored private let onSaved: () -> Void
+    @ObservationIgnored private var usedExternalKeyboard = false
+    @ObservationIgnored private var finishedAt: ContinuousClock.Instant?
+
+    /// `onSaved` runs after a counted time is safely on the phone. It must not block.
+    public init(mode: Mode, store: ScoreStore, onSaved: @escaping () -> Void) {
+        run = AlphabetRun(mode: mode)
+        best = store.best(for: mode)
+        self.store = store
+        self.onSaved = onSaved
+    }
+
+    public var mode: Mode {
+        get { run.mode }
+        set {
+            guard newValue != run.mode else { return }
+            best = store.best(for: newValue)
+            restart(in: newValue)
+        }
+    }
+
+    /// Handles one keyboard event. After a finished run, typing A goes straight into the next one.
+    public func type(_ text: String, at now: ContinuousClock.Instant, externalKeyboard: Bool) {
+        // The short pause keeps leftover key presses from wiping the result off the screen.
+        if let finishedAt, now - finishedAt > .milliseconds(600), text.lowercased() == "a" { restart() }
+
+        let outcome = run.type(text, at: now)
+        if run.startedAt != nil && externalKeyboard { usedExternalKeyboard = true }
+
+        switch outcome {
+        case .ignored, .correct:
+            break
+        case .mistake:
+            totalMistakes += 1
+        case .finished(let result):
+            finishedAt = now
+            let rejection = result.rejection(usedExternalKeyboard: usedExternalKeyboard)
+            finish = Finish(result: result, previousBest: best, rejection: rejection)
+            if rejection == nil {
+                store.save(result.hundredths, for: mode)
+                best = store.best(for: mode)
+                onSaved()
+            }
+        }
+    }
+
+    public func restart() { restart(in: mode) }
+
+    /// Leaving the app cancels a run in progress. A finished result stays on screen.
+    public func leftApp() {
+        if run.isRunning { restart() }
+    }
+
+    private func restart(in mode: Mode) {
+        run = AlphabetRun(mode: mode)
+        finish = nil
+        finishedAt = nil
+        usedExternalKeyboard = false
+    }
+}

@@ -1,0 +1,361 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = "1";
+	"classes" = {
+	};
+	"objectVersion" = "56";
+	"objects" = {
+		"379BC85003B0FF06D3BE4DA8" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AbecedashApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"38CD8FB04AA711D2CCFE810C" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "379BC85003B0FF06D3BE4DA8";
+		};
+		"510AEF0BF8DEDE084C265E45" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "GameCenter.swift";
+			"sourceTree" = "<group>";
+		};
+		"D952DBF32E62B27B7FD1E514" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "510AEF0BF8DEDE084C265E45";
+		};
+		"D67C513ECB2FAAEB4BF4D039" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "GameScreen.swift";
+			"sourceTree" = "<group>";
+		};
+		"85D71E0A95373569E0AD77BC" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "D67C513ECB2FAAEB4BF4D039";
+		};
+		"8399F2C293577444745DDCB3" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "KeyCatcher.swift";
+			"sourceTree" = "<group>";
+		};
+		"3A22ADAB21B4E998DC8BEF28" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8399F2C293577444745DDCB3";
+		};
+		"A8C65D5F973FC3580CE0157D" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "LeaderboardSheet.swift";
+			"sourceTree" = "<group>";
+		};
+		"354D1E9BFB8C0E926CE853D9" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A8C65D5F973FC3580CE0157D";
+		};
+		"003B64BB949B97E62CA75605" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "LetterGrid.swift";
+			"sourceTree" = "<group>";
+		};
+		"8CBD68D604452A57AD09EE34" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "003B64BB949B97E62CA75605";
+		};
+		"CA6BA3835BA9E473C40DB399" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Snapshots.swift";
+			"sourceTree" = "<group>";
+		};
+		"8D7915140C67C679E1255FB1" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "CA6BA3835BA9E473C40DB399";
+		};
+		"F1FBCADBCDC13EF46AF100FC" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Style.swift";
+			"sourceTree" = "<group>";
+		};
+		"98D26CAE4FB855B587E4AD79" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F1FBCADBCDC13EF46AF100FC";
+		};
+		"795A02A63DC9C1E86758E98F" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"path" = "Assets.xcassets";
+			"sourceTree" = "<group>";
+		};
+		"B3B58AADD3857FCBE460ECC5" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "795A02A63DC9C1E86758E98F";
+		};
+		"6D123AE8AB04EEE632CC6C18" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"path" = "PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
+		"21E837F2A451CA5B3E496F78" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "6D123AE8AB04EEE632CC6C18";
+		};
+		"BC4A71180870F7945155FBB0" = {
+			"isa" = "XCLocalSwiftPackageReference";
+			"relativePath" = "Core";
+		};
+		"8A015F06931925E2A432ED43" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "BC4A71180870F7945155FBB0";
+			"productName" = "AlphabetCore";
+		};
+		"7E7644177C7F648AA3D5C0CA" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "8A015F06931925E2A432ED43";
+		};
+		"CAF85B0888D78F1F83771A07" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"38CD8FB04AA711D2CCFE810C",
+				"D952DBF32E62B27B7FD1E514",
+				"85D71E0A95373569E0AD77BC",
+				"3A22ADAB21B4E998DC8BEF28",
+				"354D1E9BFB8C0E926CE853D9",
+				"8CBD68D604452A57AD09EE34",
+				"8D7915140C67C679E1255FB1",
+				"98D26CAE4FB855B587E4AD79",
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"CAFD6B725820BD8EFB592E21" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"7E7644177C7F648AA3D5C0CA",
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"E89B30AA1DC30A6AD8C34610" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"B3B58AADD3857FCBE460ECC5",
+				"21E837F2A451CA5B3E496F78",
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"A172CEDCAE47474B615C54D5" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = "0";
+			"path" = "Abecedash.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"4229A49FF531BA6F4EAEB8B4" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"379BC85003B0FF06D3BE4DA8",
+				"510AEF0BF8DEDE084C265E45",
+				"D67C513ECB2FAAEB4BF4D039",
+				"8399F2C293577444745DDCB3",
+				"A8C65D5F973FC3580CE0157D",
+				"003B64BB949B97E62CA75605",
+				"CA6BA3835BA9E473C40DB399",
+				"F1FBCADBCDC13EF46AF100FC",
+				"795A02A63DC9C1E86758E98F",
+				"6D123AE8AB04EEE632CC6C18",
+			);
+			"path" = "App";
+			"sourceTree" = "<group>";
+		};
+		"ED557E3DF9C840564BA98DCB" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"A172CEDCAE47474B615C54D5",
+			);
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"40330AC15B9B4360CF36A5DF" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"4229A49FF531BA6F4EAEB8B4",
+				"ED557E3DF9C840564BA98DCB",
+			);
+			"sourceTree" = "<group>";
+		};
+		"E20609128BE34B268B1C1700" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SWIFT_APPROACHABLE_CONCURRENCY" = "YES";
+				"SWIFT_DEFAULT_ACTOR_ISOLATION" = "MainActor";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"DEAD_CODE_STRIPPING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_COMPILATION_MODE" = "singlefile";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+			};
+			"name" = "Debug";
+		};
+		"6947E524C2DAB07AB0AD925F" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.matiasmoran.Abecedash";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "18.0";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Abecedash";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.word-games";
+				"INFOPLIST_KEY_ITSAppUsesNonExemptEncryption" = "NO";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS" = "YES";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "Accent";
+				"CODE_SIGN_ENTITLEMENTS" = "App/Abecedash.entitlements";
+				"DEVELOPMENT_TEAM" = "U2WQ5695SA";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+			"name" = "Debug";
+		};
+		"06D9FAC4492C016BD6137653" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SWIFT_APPROACHABLE_CONCURRENCY" = "YES";
+				"SWIFT_DEFAULT_ACTOR_ISOLATION" = "MainActor";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"DEAD_CODE_STRIPPING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Osize";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited)";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"ENABLE_TESTABILITY" = "NO";
+				"ONLY_ACTIVE_ARCH" = "NO";
+			};
+			"name" = "Release";
+		};
+		"470431989E5839FC32F35A62" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.matiasmoran.Abecedash";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "18.0";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Abecedash";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.word-games";
+				"INFOPLIST_KEY_ITSAppUsesNonExemptEncryption" = "NO";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS" = "YES";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "Accent";
+				"CODE_SIGN_ENTITLEMENTS" = "App/Abecedash.entitlements";
+				"DEVELOPMENT_TEAM" = "U2WQ5695SA";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+			"name" = "Release";
+		};
+		"6EF191848EA5869DA6F07E5A" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"E20609128BE34B268B1C1700",
+				"06D9FAC4492C016BD6137653",
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		"04B197A664E3BE7BBB66C57C" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"6947E524C2DAB07AB0AD925F",
+				"470431989E5839FC32F35A62",
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		"4C03FFA0BC12BB4058A03D86" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "04B197A664E3BE7BBB66C57C";
+			"buildPhases" = (
+				"CAF85B0888D78F1F83771A07",
+				"CAFD6B725820BD8EFB592E21",
+				"E89B30AA1DC30A6AD8C34610",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"name" = "Abecedash";
+			"packageProductDependencies" = (
+				"8A015F06931925E2A432ED43",
+			);
+			"productName" = "Abecedash";
+			"productReference" = "A172CEDCAE47474B615C54D5";
+			"productType" = "com.apple.product-type.application";
+		};
+		"985959785319747668373CC6" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"BuildIndependentTargetsInParallel" = "1";
+				"LastSwiftUpdateCheck" = "2700";
+				"LastUpgradeCheck" = "2700";
+			};
+			"buildConfigurationList" = "6EF191848EA5869DA6F07E5A";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = "0";
+			"knownRegions" = (
+				"en",
+				"Base",
+			);
+			"mainGroup" = "40330AC15B9B4360CF36A5DF";
+			"packageReferences" = (
+				"BC4A71180870F7945155FBB0",
+			);
+			"productRefGroup" = "ED557E3DF9C840564BA98DCB";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"4C03FFA0BC12BB4058A03D86",
+			);
+		};
+	};
+	"rootObject" = "985959785319747668373CC6";
+}

@@ -65,7 +65,7 @@ and it stops. There is no menu in front of the game.
   typed ones turn solid, and the next one sits on an orange key.
 - After a run, the three slowest letters are marked, so the grid shows where time went.
 - Rounded system font, fixed-width digits, neutral background, one accent colour.
-- Light and dark. Text follows the phone's text size. Marks never rely on colour alone.
+- Light and dark. Text follows the phone's text size (capped at the second accessibility size on the game screen, so the letters stay above the keyboard). Marks never rely on colour alone.
 - Motion: a small shake on a wrong key (off with Reduce Motion). Light haptics on a
   mistake and at the finish.
 
