@@ -3,7 +3,7 @@
 ## Start here
 - **State:** built and committed locally on `main`. Nothing is pushed, uploaded or registered with Apple.
 - **Checks:** 37 logic tests pass. The iPhone Release build succeeds without signing.
-- **Run it:** open `Abecedash.xcodeproj`, choose your iPhone, press Run.
+- **Run it:** open `Abcdash.xcodeproj`, choose your iPhone, press Run.
 - **What to try, in order:**
   1. Type the alphabet in both modes. Check that the clock feels right and the keyboard is up from the start.
   2. Open and close the leaderboard, leave the app and come back. The keyboard should return each time.

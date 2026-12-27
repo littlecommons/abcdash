@@ -1,4 +1,4 @@
-# Abecedash: design spec
+# abcdash: design spec
 
 Status: built from the owner's request plus the defaults below. The owner has not
 reviewed the defaults yet. They are listed in section 9 and are easy to change.
@@ -82,7 +82,7 @@ and it stops. There is no menu in front of the game.
 | --- | --- | --- |
 | D1 | iPhone app, iOS 18 or later | The other projects are iPhone apps |
 | D2 | Game Center | No server, no accounts, no cost |
-| D3 | Name "Abecedash" | No matching result in the US App Store on 2026-12-27. "Alphadash" is taken |
+| D3 | Name "abcdash", lowercase (owner's choice; was "Abecedash") | No app with this name in US, UK, Spain or Mexico App Store search on 2026-12-27. "Alphadash" is taken |
 | D4 | No time penalty for mistakes | The lost time is already the penalty, and it is one less rule to explain |
 | D5 | External keyboards don't count | They are much faster than thumbs, so rankings would be unfair |
 | D6 | Third-party keyboards off | They can add keys that type a whole alphabet |

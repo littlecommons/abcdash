@@ -9,9 +9,9 @@ App Store Connect → Apps → + → New App.
 | Field | Value |
 | --- | --- |
 | Platform | iOS |
-| Name | Abecedash (or the name you choose) |
-| Bundle ID | `com.matiasmoran.Abecedash` |
-| SKU | `abecedash` |
+| Name | abcdash |
+| Bundle ID | `com.matiasmoran.abcdash` |
+| SKU | `abcdash` |
 
 If the bundle ID isn't in the list, open the project in Xcode once with your account signed in and
 run it on your iPhone. Xcode registers it, with Game Center turned on.

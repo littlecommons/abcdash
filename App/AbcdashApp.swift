@@ -3,7 +3,7 @@ import Network
 import SwiftUI
 
 @main
-struct AbecedashApp: App {
+struct AbcdashApp: App {
     @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     @AppStorage("mode") private var savedMode = Mode.noSpaces
     @Environment(\.scenePhase) private var scenePhase

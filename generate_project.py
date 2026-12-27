@@ -43,7 +43,7 @@ framework = obj("AlphabetCore framework", "PBXBuildFile", productRef=product)
 sources_phase = obj("Sources", "PBXSourcesBuildPhase", buildActionMask="2147483647", files=sources, runOnlyForDeploymentPostprocessing="0")
 frameworks_phase = obj("Frameworks", "PBXFrameworksBuildPhase", buildActionMask="2147483647", files=[framework], runOnlyForDeploymentPostprocessing="0")
 resources_phase = obj("Resources", "PBXResourcesBuildPhase", buildActionMask="2147483647", files=resources, runOnlyForDeploymentPostprocessing="0")
-app = obj("app", "PBXFileReference", explicitFileType="wrapper.application", includeInIndex="0", path="Abecedash.app", sourceTree="BUILT_PRODUCTS_DIR")
+app = obj("app", "PBXFileReference", explicitFileType="wrapper.application", includeInIndex="0", path="Abcdash.app", sourceTree="BUILT_PRODUCTS_DIR")
 source_group = obj("App group", "PBXGroup", children=source_refs, path="App", sourceTree="<group>")
 products = obj("Products group", "PBXGroup", children=[app], name="Products", sourceTree="<group>")
 main_group = obj("Main group", "PBXGroup", children=[source_group, products], sourceTree="<group>")
@@ -65,12 +65,12 @@ for name in ("Debug", "Release"):
     }
     project_configs.append(obj("Project " + name, "XCBuildConfiguration", buildSettings=settings, name=name))
     app_settings = {
-        "PRODUCT_NAME": "$(TARGET_NAME)", "PRODUCT_BUNDLE_IDENTIFIER": "com.matiasmoran.Abecedash",
+        "PRODUCT_NAME": "$(TARGET_NAME)", "PRODUCT_BUNDLE_IDENTIFIER": "com.matiasmoran.abcdash",
         "CODE_SIGN_STYLE": "Automatic", "GENERATE_INFOPLIST_FILE": "YES",
         "SDKROOT": "iphoneos", "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
         "IPHONEOS_DEPLOYMENT_TARGET": "18.0",
         "TARGETED_DEVICE_FAMILY": "1", "MARKETING_VERSION": "1.0", "CURRENT_PROJECT_VERSION": "1",
-        "INFOPLIST_KEY_CFBundleDisplayName": "Abecedash",
+        "INFOPLIST_KEY_CFBundleDisplayName": "abcdash",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.word-games",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
@@ -80,38 +80,38 @@ for name in ("Debug", "Release"):
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "YES",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "Accent",
-        "CODE_SIGN_ENTITLEMENTS": "App/Abecedash.entitlements", "DEVELOPMENT_TEAM": "U2WQ5695SA",
+        "CODE_SIGN_ENTITLEMENTS": "App/Abcdash.entitlements", "DEVELOPMENT_TEAM": "U2WQ5695SA",
         "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks"],
     }
     app_configs.append(obj("App " + name, "XCBuildConfiguration", buildSettings=app_settings, name=name))
 
 project_config_list = obj("Project config list", "XCConfigurationList", buildConfigurations=project_configs, defaultConfigurationIsVisible="0", defaultConfigurationName="Release")
 app_config_list = obj("App config list", "XCConfigurationList", buildConfigurations=app_configs, defaultConfigurationIsVisible="0", defaultConfigurationName="Release")
-target = obj("Abecedash target", "PBXNativeTarget", buildConfigurationList=app_config_list,
+target = obj("Abcdash target", "PBXNativeTarget", buildConfigurationList=app_config_list,
              buildPhases=[sources_phase, frameworks_phase, resources_phase], buildRules=[], dependencies=[],
-             name="Abecedash", packageProductDependencies=[product], productName="Abecedash",
+             name="Abcdash", packageProductDependencies=[product], productName="Abcdash",
              productReference=app, productType="com.apple.product-type.application")
 project = obj("Project", "PBXProject", attributes={"BuildIndependentTargetsInParallel": "1", "LastSwiftUpdateCheck": "2700", "LastUpgradeCheck": "2700"},
               buildConfigurationList=project_config_list, compatibilityVersion="Xcode 14.0",
               developmentRegion="en", hasScannedForEncodings="0", knownRegions=["en", "Base"], mainGroup=main_group,
               packageReferences=[package], productRefGroup=products, projectDirPath="", projectRoot="", targets=[target])
-folder = ROOT / "Abecedash.xcodeproj"
+folder = ROOT / "Abcdash.xcodeproj"
 folder.mkdir(exist_ok=True)
 (folder / "project.pbxproj").write_text("// !$*UTF8*$!\n" + encode({"archiveVersion": "1", "classes": {}, "objectVersion": "56", "objects": objects, "rootObject": project}) + "\n")
 schemes = folder / "xcshareddata/xcschemes"
 schemes.mkdir(parents=True, exist_ok=True)
-(schemes / "Abecedash.xcscheme").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+(schemes / "Abcdash.xcscheme").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <Scheme LastUpgradeVersion="2700" version="1.3">
   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries>
     <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
-      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{target}" BuildableName="Abecedash.app" BlueprintName="Abecedash" ReferencedContainer="container:Abecedash.xcodeproj"/>
+      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{target}" BuildableName="Abcdash.app" BlueprintName="Abcdash" ReferencedContainer="container:Abcdash.xcodeproj"/>
     </BuildActionEntry>
   </BuildActionEntries></BuildAction>
   <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.IDEFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES"><Testables/></TestAction>
   <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.IDEFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" debugServiceExtension="internal" allowLocationSimulation="YES">
-    <BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{target}" BuildableName="Abecedash.app" BlueprintName="Abecedash" ReferencedContainer="container:Abecedash.xcodeproj"/></BuildableProductRunnable>
+    <BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{target}" BuildableName="Abcdash.app" BlueprintName="Abcdash" ReferencedContainer="container:Abcdash.xcodeproj"/></BuildableProductRunnable>
   </LaunchAction>
-  <ProfileAction buildConfiguration="Release" shouldUseLaunchSchemeArgsEnv="YES" savedToolIdentifier="" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{target}" BuildableName="Abecedash.app" BlueprintName="Abecedash" ReferencedContainer="container:Abecedash.xcodeproj"/></BuildableProductRunnable></ProfileAction>
+  <ProfileAction buildConfiguration="Release" shouldUseLaunchSchemeArgsEnv="YES" savedToolIdentifier="" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{target}" BuildableName="Abcdash.app" BlueprintName="Abcdash" ReferencedContainer="container:Abcdash.xcodeproj"/></BuildableProductRunnable></ProfileAction>
   <AnalyzeAction buildConfiguration="Debug"/>
   <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
 </Scheme>
