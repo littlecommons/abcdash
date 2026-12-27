@@ -1,0 +1,92 @@
+# Abecedash: design spec
+
+Status: built from the owner's request plus the defaults below. The owner has not
+reviewed the defaults yet. They are listed in section 9 and are easy to change.
+
+## 1. What was asked
+"Build an app where it's about how fast you can type the alphabet. Two modes, space
+after every letter and without spaces. Make sure it works offline but also make a
+global leaderboard."
+
+## 2. Intent
+Open the app and the keyboard is already up. Type A and the clock starts, type Z
+and it stops. There is no menu in front of the game.
+
+## 3. Rules of a run
+| Question | Rule |
+| --- | --- |
+| Clock starts | On the first correct A. Anything typed before it is ignored. |
+| Clock stops | On Z, in both modes. |
+| Spaced mode | One space between letters (a b c … z). No space is needed after Z. |
+| Wrong key | It doesn't count as progress. The clock keeps running until the right key. Mistakes are shown but add no extra penalty. |
+| Delete key | Does nothing. There is nothing to delete, because wrong keys are never entered. |
+| Capitals | A and a are the same. |
+| Paste, dictation, swipe typing, autocorrect | One key press may enter one character only. Longer text is treated as a wrong key. The game has no text field to paste into. |
+| Other keyboards | Third-party keyboard apps are turned off inside the game. Runs with an external keyboard are timed but not saved or ranked. |
+| Leaving the app mid-run | The run is cancelled. |
+| Clock | Monotonic (`ContinuousClock`). Changing the phone's time has no effect. |
+| Precision | Hundredths of a second, rounded down. The app and the leaderboard show the same number. |
+| Impossible times | Under 1.50 s (no spaces) or 2.50 s (spaces) is rejected. So is anything over 10 minutes. |
+
+## 4. Offline and leaderboard
+- The game, timing and personal bests never touch the network.
+- Leaderboards use Game Center, one per mode, lowest time first.
+- Every counted run goes into a small queue on the phone that keeps the best unsent
+  time per mode. An entry leaves the queue only after Game Center accepts it while the
+  phone is online.
+- The queue is tried after a run, on sign-in, when the connection returns, and when the
+  app comes back to the foreground.
+- Apple says Game Center handles offline submission itself and asks games not to submit
+  at startup. Our queue exists for what the docs don't cover: a player who hasn't signed
+  in yet, or a submission that returns an error. With nothing unsent, nothing is
+  submitted at startup.
+  ([Apple's guidance](https://developer.apple.com/documentation/gamekit/creating-engaging-challenges-from-leaderboards))
+- The Game Center sign-in screen never appears by itself. It opens from the leaderboard.
+
+## 5. Where each fact lives
+| Question | Place |
+| --- | --- |
+| What do I type next? | The highlighted key in the letter grid |
+| How long has it been? | The big timer |
+| What is my best? | The line under the timer |
+| Was that a record? Where was I slow? | The same line, plus the marked letters, after a run |
+| Did my score go up? | One quiet line after a run |
+| How do I compare? | The leaderboard sheet |
+
+## 6. Patterns taken from Mobbin
+| App | What we take |
+| --- | --- |
+| [Open](https://mobbin.com/screens/601c3d9a-fd19-4024-a4c0-cfd776045d00) | One large timer with nothing competing with it |
+| [DoorDash trivia](https://mobbin.com/screens/37a2ab09-6fb8-4c42-b692-4a4917888b4e) | Progress shown as a row of steps that fill in |
+| [BitePal](https://mobbin.com/screens/b72074d3-9a06-4b05-91ed-0c8d5b354b46) | The result is the time itself, large, with small facts under it |
+
+## 7. Look
+- The alphabet is the picture: 26 letters in a 7-column grid. Untyped letters are faint,
+  typed ones turn solid, and the next one sits on an orange key.
+- After a run, the three slowest letters are marked, so the grid shows where time went.
+- Rounded system font, fixed-width digits, neutral background, one accent colour.
+- Light and dark. Text follows the phone's text size. Marks never rely on colour alone.
+- Motion: a small shake on a wrong key (off with Reduce Motion). Light haptics on a
+  mistake and at the finish.
+
+## 8. States
+| State | What shows |
+| --- | --- |
+| Ready | "Type A to start" and the best time, if there is one |
+| Running | Timer, and mistakes once there are any |
+| Finished | Final time, new best or the gap to it, slowest letters, sending status, Go again |
+| Leaderboard loading / empty / offline / signed out / failed | One plain sentence and one action where an action helps |
+
+## 9. Defaults chosen for the owner
+| # | Decision | Why |
+| --- | --- | --- |
+| D1 | iPhone app, iOS 18 or later | The other projects are iPhone apps |
+| D2 | Game Center | No server, no accounts, no cost |
+| D3 | Name "Abecedash" | No matching result in the US App Store on 2026-12-27. "Alphadash" is taken |
+| D4 | No time penalty for mistakes | The lost time is already the penalty, and it is one less rule to explain |
+| D5 | External keyboards don't count | They are much faster than thumbs, so rankings would be unfair |
+| D6 | Third-party keyboards off | They can add keys that type a whole alphabet |
+| D7 | All-time leaderboards | Simple. A weekly one can be added later |
+
+## 10. Out of scope
+Sounds, sharing, history, achievements, iPad layout, other alphabets and translations.
