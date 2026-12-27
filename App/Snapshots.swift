@@ -12,6 +12,7 @@ enum Snapshots {
         func send(_ hundredths: Int, for mode: Mode) async throws {}
     }
 
+    private static let suite = "snapshots.\(ProcessInfo.processInfo.processIdentifier)"
     private static let phones: [(name: String, size: CGSize, top: CGFloat, keyboard: CGFloat)] = [
         ("small", CGSize(width: 375, height: 667), 20, 260),
         ("regular", CGSize(width: 393, height: 852), 59, 336),
@@ -46,6 +47,7 @@ enum Snapshots {
                 }
             }
         }
+        UserDefaults.standard.removePersistentDomain(forName: suite)
         exit(0)
     }
 
@@ -72,7 +74,6 @@ enum Snapshots {
     }
 
     private static func screen(_ mode: Mode, runs: [Double], partial: Int = 0, wrong: Int = 0) -> AnyView {
-        let suite = "snapshots.\(ProcessInfo.processInfo.processIdentifier)"
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
         let store = ScoreStore(defaults: defaults)

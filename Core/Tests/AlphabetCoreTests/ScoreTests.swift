@@ -2,12 +2,16 @@ import Foundation
 import Testing
 @testable import AlphabetCore
 
-private func emptyDefaults() -> UserDefaults {
-    let name = "AlphabetCoreTests.\(UUID().uuidString)"
-    let defaults = UserDefaults(suiteName: name)!
-    defaults.removePersistentDomain(forName: name)
-    return defaults
+/// Settings that live only in memory, so test runs leave no files behind.
+final class MemoryDefaults: UserDefaults {
+    private var values: [String: Any] = [:]
+    override func object(forKey key: String) -> Any? { values[key] }
+    override func set(_ value: Any?, forKey key: String) { values[key] = value }
+    override func set(_ value: Int, forKey key: String) { values[key] = value }
+    override func removeObject(forKey key: String) { values[key] = nil }
 }
+
+private func emptyDefaults() -> UserDefaults { MemoryDefaults() }
 
 @Suite struct ScoreStoreTests {
     @Test func keepsTheFastestTimePerMode() {

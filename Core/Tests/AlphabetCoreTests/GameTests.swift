@@ -10,8 +10,7 @@ import Testing
     private lazy var game = Game(mode: .noSpaces, store: store) { [unowned self] in saves += 1 }
 
     init() {
-        let name = "GameTests.\(UUID().uuidString)"
-        store = ScoreStore(defaults: UserDefaults(suiteName: name)!)
+        store = ScoreStore(defaults: MemoryDefaults())
     }
 
     private func type(_ keys: [Character], gap: Duration, external: Bool = false) {
