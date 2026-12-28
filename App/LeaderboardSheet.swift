@@ -39,11 +39,11 @@ struct LeaderboardSheet: View {
             .safeAreaInset(edge: .top) {
                 ModePicker(mode: $mode).padding(.horizontal, 20).padding(.vertical, 8).background(.canvas)
             }
-            .navigationTitle("Leaderboard")
+            .navigationTitle("leaderboard")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button("done") { dismiss() }
                 }
                 if gameCenter.isSignedIn {
                     ToolbarItem(placement: .cancellationAction) {
@@ -87,35 +87,35 @@ struct LeaderboardContent: View {
             ProgressView().controlSize(.large)
         case .offline:
             ContentUnavailableView(
-                "You’re offline", systemImage: "wifi.slash",
-                description: Text("Your times are saved on this iPhone. They’ll be sent when you’re back online.")
+                "you’re offline", systemImage: "wifi.slash",
+                description: Text("your times are saved on this iPhone. they’ll be sent when you’re back online.")
             )
         case .signedOut:
             ContentUnavailableView {
-                Label("Join the leaderboard", systemImage: "trophy")
+                Label("join the leaderboard", systemImage: "trophy")
             } description: {
                 Text(signInScreen == nil
-                    ? "Sign in to Game Center in the Settings app. Your times are saved until then."
-                    : "Sign in to Game Center to rank against everyone. Your times are saved until then.")
+                    ? "sign in to Game Center in the Settings app. your times are saved until then."
+                    : "sign in to Game Center to rank against everyone. your times are saved until then.")
             } actions: {
                 if let signInScreen {
-                    Button { signInScreen.presentOnTop() } label: { Text("Sign in").mainAction() }
+                    Button { signInScreen.presentOnTop() } label: { Text("sign in").mainAction() }
                         .buttonStyle(.plain)
                 }
             }
         case .failed:
             ContentUnavailableView {
-                Label("Couldn’t load the leaderboard", systemImage: "exclamationmark.triangle")
+                Label("couldn’t load the leaderboard", systemImage: "exclamationmark.triangle")
             } description: {
-                Text("Your times are safe on this iPhone.")
+                Text("your times are safe on this iPhone.")
             } actions: {
-                Button(action: retry) { Text("Try again").mainAction() }
+                Button(action: retry) { Text("try again").mainAction() }
                     .buttonStyle(.plain)
             }
         case .times(let entries) where entries.isEmpty:
             ContentUnavailableView(
-                "No times yet", systemImage: "trophy",
-                description: Text("Finish a run to be the first. New times can take a few minutes to show up.")
+                "no times yet", systemImage: "trophy",
+                description: Text("finish a run to be the first. new times can take a few minutes to show up.")
             )
         case .times(let entries):
             List(entries) { entry in
@@ -138,7 +138,7 @@ private struct LeaderboardRow: View {
                 .frame(minWidth: 32, alignment: .leading)
             VStack(alignment: .leading) {
                 Text(entry.name).lineLimit(1)
-                if entry.isMe { Text("You").font(.footnote).foregroundStyle(.quiet) }
+                if entry.isMe { Text("you").font(.footnote).foregroundStyle(.quiet) }
             }
             Spacer(minLength: 8)
             Text(secondsText(entry.hundredths)).fontWeight(.semibold)

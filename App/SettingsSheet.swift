@@ -11,11 +11,11 @@ enum AppIcon: String, CaseIterable, Identifiable {
 
     var name: LocalizedStringKey {
         switch self {
-        case .main: "Cursor"
-        case .retroDark: "Retro dark"
-        case .retroLight: "Retro light"
-        case .slicedDark: "Sliced dark"
-        case .slicedLight: "Sliced light"
+        case .main: "cursor"
+        case .retroDark: "retro dark"
+        case .retroLight: "retro light"
+        case .slicedDark: "sliced dark"
+        case .slicedLight: "sliced light"
         }
     }
 
@@ -44,14 +44,14 @@ struct SettingsSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 32) {
                     VStack(alignment: .leading, spacing: 12) {
-                        heading("Appearance")
+                        heading("appearance")
                         Picker("Appearance", selection: $appearance) {
                             ForEach(Appearance.allCases) { Text($0.name).tag($0) }
                         }
                         .pickerStyle(.segmented)
                     }
                     VStack(alignment: .leading, spacing: 12) {
-                        heading("App icon")
+                        heading("app icon")
                         IconPicker()
                     }
                 }
@@ -61,10 +61,10 @@ struct SettingsSheet: View {
             }
             .foregroundStyle(.ink)
             .background(.canvas)
-            .navigationTitle("Settings")
+            .navigationTitle("settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("done") { dismiss() } }
             }
         }
         .tint(.accent)
@@ -89,11 +89,11 @@ private struct IconPicker: View {
                         .accessibilityAddTraits(icon == selected ? .isSelected : [])
                 }
             }
-            Text("Cursor changes with your iPhone’s light and dark icons. The others always look the same.")
+            Text("cursor changes with your iPhone’s light and dark icons. the others always look the same.")
                 .font(.footnote)
                 .foregroundStyle(.quiet)
         }
-        .alert("Couldn’t change the icon", isPresented: $failed) {} message: { Text("Try again in a moment.") }
+        .alert("couldn’t change the icon", isPresented: $failed) {} message: { Text("try again in a moment.") }
     }
 
     private func choose(_ icon: AppIcon) {

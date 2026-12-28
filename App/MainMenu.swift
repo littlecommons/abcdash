@@ -71,7 +71,7 @@ struct MainMenu: View {
                 Text(verbatim: "abcdash")
                     .font(.system(.largeTitle, design: .rounded, weight: .heavy))
                     .accessibilityAddTraits(.isHeader)
-                Text("Type the alphabet as fast as you can")
+                Text("type the alphabet as fast as you can")
                     .font(.subheadline)
                     .foregroundStyle(.quiet)
                     .multilineTextAlignment(.center)
@@ -83,8 +83,8 @@ struct MainMenu: View {
             }
 
             VStack(spacing: 0) {
-                link("Leaderboard", "trophy") { showsLeaderboard = true }
-                link("Settings", "gearshape") { showsSettings = true }
+                link("leaderboard", "trophy") { showsLeaderboard = true }
+                link("settings", "gearshape") { showsSettings = true }
             }
         }
         .foregroundStyle(.ink)
@@ -118,7 +118,7 @@ private struct ModeCard: View {
                         .font(.system(.title3, design: .rounded, weight: .semibold))
                         .foregroundStyle(.accent)
                         .accessibilityHidden(true)
-                    (best.map { Text("Best \(secondsText($0))") } ?? Text("No best time yet"))
+                    (best.map { Text("best \(secondsText($0))") } ?? Text("no best time yet"))
                         .font(.subheadline)
                         .foregroundStyle(.quiet)
                 }
@@ -142,8 +142,8 @@ private struct ModeCard: View {
 extension Mode {
     var name: LocalizedStringKey {
         switch self {
-        case .noSpaces: "No spaces"
-        case .spaces: "Spaces"
+        case .noSpaces: "no spaces"
+        case .spaces: "spaces"
         }
     }
 }

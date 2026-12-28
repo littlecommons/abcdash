@@ -26,7 +26,7 @@ near the edge could trigger it.
 | Paste, dictation, swipe typing, autocorrect | One key press may enter one character only. Longer text is treated as a wrong key. The game has no text field to paste into. |
 | Other keyboards | Third-party keyboard apps are turned off inside the game. Runs with an external keyboard are timed but not saved or ranked. |
 | Leaving the app mid-run | The run is cancelled. |
-| Starting over mid-run | A "Start over" button just above the keyboard, where "Go again" appears later. A tap within 0.25 s of a key press is ignored, because it is a thumb that missed its key. |
+| Starting over mid-run | A "start over" button just above the keyboard, where "go again" appears later. A tap within 0.25 s of a key press is ignored, because it is a thumb that missed its key. |
 | Clock | Monotonic (`ContinuousClock`). Changing the phone's time has no effect. |
 | Precision | Hundredths of a second, rounded down. The app and the leaderboard show the same number. |
 | Impossible times | Under 1.50 s (no spaces) or 2.50 s (spaces) is rejected. So is anything over 10 minutes, and fast typing that is as even as a machine. |
@@ -72,13 +72,17 @@ near the edge could trigger it.
 - Rounded system font, fixed-width digits, one accent colour. Light mode is a pastel beige with warm brown
   text (owner's request); dark mode is near-black. The accent is the icon's chili red, darker in light
   mode so small text stays readable on beige.
-- Auto, Light or Dark, chosen in Settings. Auto follows the iPhone. Text follows the phone's text size (capped at the first accessibility size on the game screen, so the letters stay above the keyboard). Marks never rely on colour alone.
+- Auto, light or dark, chosen in settings. Auto follows the iPhone. Text follows the phone's text size (capped at the first accessibility size on the game screen, so the letters stay above the keyboard). Marks never rely on colour alone.
+- All of the app's own visible text is lowercase, including sentences and single letters (owner's request,
+  2026-12-28). Write the strings that way, not with a modifier, because players' names must keep their own
+  capitals. Apple's names keep theirs too (Game Center, iPhone, the Settings app), and so does text only
+  VoiceOver reads.
 - Motion: a small shake on a wrong key (off with Reduce Motion). Light haptics on a
   mistake and at the finish.
 
 ### App icon
 The owner chose the retro letters with a typing cursor (light, plus a dark version iOS switches to). Four
-more can be picked in the app: Retro dark, Retro light, Sliced dark and Sliced light. Each always looks
+more can be picked in the app: retro dark, retro light, sliced dark and sliced light. Each always looks
 the same. All are drawn by `tools/make_icon.swift`, so change them there.
 
 ### Screen sizes
@@ -92,11 +96,11 @@ Only the free space decides the layout, never the kind of iPhone.
 ## 8. States
 | State | What shows |
 | --- | --- |
-| Menu | Both modes with their best times, Leaderboard, Settings |
-| Settings | Auto/Light/Dark and the five app icons |
-| Ready | "Type A to start" and the best time, if there is one |
-| Running | Timer, Start over, and mistakes once there are any |
-| Finished | Final time, new best or the gap to it, slowest letters, sending status, Go again |
+| Menu | Both modes with their best times, leaderboard, settings |
+| Settings | auto/light/dark and the five app icons |
+| Ready | "type a to start" and the best time, if there is one |
+| Running | Timer, start over, and mistakes once there are any |
+| Finished | Final time, new best or the gap to it, slowest letters, sending status, go again |
 | Leaderboard loading / empty / offline / signed out / failed | One plain sentence and one action where an action helps |
 
 ## 9. Defaults chosen for the owner

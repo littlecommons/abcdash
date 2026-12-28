@@ -8,9 +8,9 @@ enum Appearance: String, CaseIterable, Identifiable {
 
     var name: LocalizedStringKey {
         switch self {
-        case .system: "Auto"
-        case .light: "Light"
-        case .dark: "Dark"
+        case .system: "auto"
+        case .light: "light"
+        case .dark: "dark"
         }
     }
 

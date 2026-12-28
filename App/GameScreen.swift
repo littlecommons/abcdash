@@ -266,35 +266,35 @@ private struct ScoreLine: View {
 
     private var headline: Text {
         guard let finish else {
-            return best.map { Text("Best \(secondsText($0))") } ?? Text("No best time yet")
+            return best.map { Text("best \(secondsText($0))") } ?? Text("no best time yet")
         }
         switch finish.rejection {
-        case .externalKeyboard: return Text("Practice run")
-        case .tooFast, .tooSlow, .tooEven: return Text("This run doesn’t count")
+        case .externalKeyboard: return Text("practice run")
+        case .tooFast, .tooSlow, .tooEven: return Text("this run doesn’t count")
         case nil: break
         }
         let time = finish.result.hundredths
-        guard let previous = finish.previousBest else { return Text("Your first best time") }
-        if finish.isNewBest { return Text("New best, \(secondsText(previous - time)) faster") }
-        if time == previous { return Text("Same as your best") }
-        return Text("Best \(secondsText(previous)), \(secondsText(time - previous)) away")
+        guard let previous = finish.previousBest else { return Text("your first best time") }
+        if finish.isNewBest { return Text("new best, \(secondsText(previous - time)) faster") }
+        if time == previous { return Text("same as your best") }
+        return Text("best \(secondsText(previous)), \(secondsText(time - previous)) away")
     }
 
     private var detail: Text {
         switch finish?.rejection {
-        case .externalKeyboard: return Text("Only the on-screen keyboard counts")
-        case .tooFast: return Text("Too fast to be typed by hand")
-        case .tooSlow: return Text("Runs over 10 minutes aren’t saved")
-        case .tooEven: return Text("The rhythm was too even to be typed by hand")
+        case .externalKeyboard: return Text("only the on-screen keyboard counts")
+        case .tooFast: return Text("too fast to be typed by hand")
+        case .tooSlow: return Text("runs over 10 minutes aren’t saved")
+        case .tooEven: return Text("the rhythm was too even to be typed by hand")
         case nil: break
         }
         guard finish != nil else { return Text(verbatim: " ") }
         return switch status {
-        case .nothingWaiting: Text("Sent to the leaderboard")
-        case .sending: Text("Sending to the leaderboard…")
-        case .offline: Text("Waiting for a connection to send")
-        case .signedOut: Text("Sign in from the leaderboard to rank")
-        case .failed: Text("Couldn’t send yet. It will try again later")
+        case .nothingWaiting: Text("sent to the leaderboard")
+        case .sending: Text("sending to the leaderboard…")
+        case .offline: Text("waiting for a connection to send")
+        case .signedOut: Text("sign in from the leaderboard to rank")
+        case .failed: Text("couldn’t send yet. it will try again later")
         }
     }
 }
@@ -328,7 +328,7 @@ private struct BottomLine: View {
                 Spacer(minLength: 0)
                 StartOverButton(action: startOver)
             } else {
-                Text(mode == .spaces ? "Type A to start, with a space between letters" : "Type A to start")
+                Text(mode == .spaces ? "type a to start, with a space between letters" : "type a to start")
                     .multilineTextAlignment(.center)
             }
         }
@@ -345,7 +345,7 @@ private struct RunFacts: View {
 
     var body: some View {
         VStack(alignment: alignment, spacing: 2) {
-            Text("Slowest: \(slowest.map { $0.uppercased() }.formatted(.list(type: .and, width: .narrow)))")
+            Text("slowest: \(slowest.map(String.init).formatted(.list(type: .and, width: .narrow)))")
             MistakeCount(mistakes: mistakes)
         }
     }
@@ -355,20 +355,20 @@ private struct GoAgainButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) { Text("Go again").mainAction() }
+        Button(action: action) { Text("go again").mainAction() }
             .buttonStyle(.plain)
             .fixedSize()
             .accessibilityHint("You can also type A")
     }
 }
 
-/// Quieter than "Go again", but in the same place, so the thumb learns one spot.
+/// Quieter than "go again", but in the same place, so the thumb learns one spot.
 private struct StartOverButton: View {
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Label("Start over", systemImage: "arrow.counterclockwise")
+            Label("start over", systemImage: "arrow.counterclockwise")
                 .font(.headline)
                 .foregroundStyle(.ink)
                 .padding(.horizontal, 18)
@@ -385,7 +385,7 @@ private struct MistakeCount: View {
     let mistakes: Int
 
     var body: some View {
-        Text(mistakes == 0 ? "No mistakes" : mistakes == 1 ? "1 mistake" : "\(mistakes) mistakes")
+        Text(mistakes == 0 ? "no mistakes" : mistakes == 1 ? "1 mistake" : "\(mistakes) mistakes")
     }
 }
 
