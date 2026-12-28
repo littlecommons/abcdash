@@ -9,6 +9,7 @@ struct RootView: View {
     let gameCenter: GameCenter
 
     @AppStorage("appearance") private var appearance = Appearance.system
+    @Environment(\.scenePhase) private var scenePhase
     @State private var isPlaying = false
 
     var body: some View {
@@ -29,6 +30,13 @@ struct RootView: View {
         }
         .background(.canvas)
         .appearance(appearance)
+        // Opening a game cancels this, so it can't take the keyboard away from one.
+        .task(id: scenePhase == .active && !isPlaying) {
+            guard scenePhase == .active, !isPlaying else { return }
+            // Right after the app becomes active, the keyboard would only load halfway.
+            guard (try? await Task.sleep(for: .milliseconds(300))) != nil else { return }
+            KeyCatcher.preloadKeyboard()
+        }
     }
 }
 

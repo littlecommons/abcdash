@@ -18,6 +18,23 @@ struct KeyCatcher: UIViewRepresentable {
         Task { view.updateFocus() }
     }
 
+    private static var isPreloaded = false
+
+    /// Loads the system keyboard once, without showing it. The first load blocks the app for a moment,
+    /// and without this that happens when the first game opens, with the tapped button stuck dimmed.
+    static func preloadKeyboard() {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        guard !isPreloaded, let window = scenes.compactMap(\.keyWindow).first else { return }
+        isPreloaded = true
+        let view = KeyView()
+        window.addSubview(view)
+        UIView.performWithoutAnimation {
+            view.becomeFirstResponder()
+            view.resignFirstResponder()
+        }
+        view.removeFromSuperview()
+    }
+
     final class KeyView: UIView, UIKeyInput {
         var onKey: (String, ContinuousClock.Instant, Bool) -> Void = { _, _, _ in }
         var isActive = false
