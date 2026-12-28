@@ -86,7 +86,7 @@ near the edge could trigger it.
 - Auto, light or dark, chosen in settings. Auto follows the iPhone. Text follows the phone's text size (capped at the first accessibility size on the game screen, so the letters stay above the keyboard). Marks never rely on colour alone.
 - All of the app's own visible text is lowercase, including sentences and single letters (owner's request,
   2026-12-28). Write the strings that way, not with a modifier, because players' names must keep their own
-  capitals. Apple's names keep theirs too (Game Center, iPhone, the Settings app), and so does text only
+  capitals. Other companies' names keep theirs too (Game Center, iPhone, the Settings app, GitHub), and so does text only
   VoiceOver reads.
 - Motion: a small shake on a wrong key (off with Reduce Motion). Light haptics on a
   mistake and at the finish.
@@ -107,10 +107,10 @@ Only the free space decides the layout, never the kind of iPhone.
 ## 8. States
 | State | What shows |
 | --- | --- |
-| Menu | Both modes with their best times, leaderboard, stats, settings |
+| Menu | Both modes with their best times, then leaderboard, stats and settings as a row of icons, and "by littlecommons" at the bottom (owner's requests, 2026-12-28) |
 | Stats | Best, average of the last 10, number of runs, letters, trend |
 | Stats with no runs / under 5 runs / 1 run | What is missing and how many runs it takes |
-| Settings | auto/light/dark, the five app icons and a contact email (abcdash@littlecommons.org) |
+| Settings | auto/light/dark, the five app icons, a contact email (abcdash@littlecommons.org) and a link to the source code |
 | Ready | "type a to start" and the best time, if there is one |
 | Running | Timer, start over, and mistakes once there are any |
 | Finished | Final time, new best or the gap to it, slowest letters, sending status, go again |

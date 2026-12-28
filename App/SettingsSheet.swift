@@ -64,6 +64,16 @@ struct SettingsSheet: View {
                         .foregroundStyle(.accent)
                         .accessibilityHint("Writes an email")
                     }
+                    VStack(alignment: .leading, spacing: 0) {
+                        heading("source code")
+                        Link(destination: URL(string: "https://github.com/littlecommons/abcdash")!) {
+                            Label("view on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+                                .frame(minHeight: 44)
+                                .contentShape(.rect)
+                        }
+                        .foregroundStyle(.accent)
+                        .accessibilityHint("Opens the browser")
+                    }
                 }
                 .padding(20)
                 .frame(maxWidth: 560)

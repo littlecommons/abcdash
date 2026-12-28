@@ -59,6 +59,16 @@ struct MainMenu: View {
             ScrollView { content }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .safeAreaInset(edge: .bottom) {
+            Text("by littlecommons")
+                .font(.footnote)
+                .foregroundStyle(.quiet)
+                // It always shows, so at the largest text sizes it must not take room from the menu.
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .background(.canvas)
+        }
         .background(.canvas)
         // Coming back from a game, the keyboard is still leaving. Without this the menu would jump.
         .ignoresSafeArea(.keyboard)
@@ -88,11 +98,12 @@ struct MainMenu: View {
                 ModeCard(mode: mode, best: game.best(in: mode)) { play(mode) }
             }
 
-            VStack(spacing: 0) {
+            HStack(spacing: 20) {
                 link("leaderboard", "trophy") { showsLeaderboard = true }
                 link("stats", "chart.xyaxis.line") { showsStats = true }
                 link("settings", "gearshape") { showsSettings = true }
             }
+            .padding(.top, 12)
         }
         .foregroundStyle(.ink)
         .padding(20)
@@ -100,14 +111,18 @@ struct MainMenu: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// Only the icon shows. VoiceOver reads the name, and holding the icon shows it large at big text sizes.
     private func link(_ name: LocalizedStringKey, _ image: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(name, systemImage: image)
-                .font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 52)
-                .contentShape(.rect)
+                .labelStyle(.iconOnly)
+                .font(.system(size: 22, weight: .semibold)) // fixed, like its circle
+                .frame(width: 60, height: 60)
+                .background(Color.ink.opacity(0.06), in: .circle)
+                .contentShape(.circle)
         }
         .buttonStyle(.plain)
+        .accessibilityShowsLargeContentViewer()
     }
 }
 
