@@ -24,7 +24,7 @@ No iPhone Simulator is installed and the iPhone wasn't connected, so none of thi
 - The same code was built as a Mac app in a temporary folder. The invisible key view had keyboard focus,
   offered no paste, ignored 26 letters sent at once, and finished a run typed one letter at a time.
 - Pictures of every main state at three iPhone sizes, light and dark. Large text was imitated with fixed
-  font sizes, because Mac builds ignore the iPhone's text size setting. Some are in `docs/images/`.
+  font sizes, because Mac builds ignore the iPhone's text size setting. Some are in `notes/images/`.
 
 ## Known limits
 - Very large text stops growing at the first accessibility size on the game screen.

@@ -5,8 +5,8 @@ a space between letters (`a b c …`). It works fully offline and ranks times on
 
 The name is written in lowercase: **abcdash** (owner, 2026-12-27). See "Changing the name" below.
 
-- Rules and design: [docs/design-spec.md](docs/design-spec.md)
-- Decisions, checks and known limits: [docs/review.md](docs/review.md)
+- Rules and design: [notes/design-spec.md](notes/design-spec.md)
+- Decisions, checks and known limits: [notes/review.md](notes/review.md)
 - App Store Connect steps: [AppStore/setup.md](AppStore/setup.md)
 
 ## Run it on your iPhone
