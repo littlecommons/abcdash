@@ -25,16 +25,18 @@ public final class Game {
     public private(set) var totalMistakes = 0
 
     @ObservationIgnored private let store: ScoreStore
+    @ObservationIgnored private let history: RunHistory
     @ObservationIgnored private let onSaved: () -> Void
     @ObservationIgnored private var usedExternalKeyboard = false
     @ObservationIgnored private var finishedAt: ContinuousClock.Instant?
     @ObservationIgnored private var lastKeyAt: ContinuousClock.Instant?
 
     /// `onSaved` runs after a counted time is safely on the phone. It must not block.
-    public init(mode: Mode, store: ScoreStore, onSaved: @escaping () -> Void) {
+    public init(mode: Mode, store: ScoreStore, history: RunHistory, onSaved: @escaping () -> Void) {
         run = AlphabetRun(mode: mode)
         best = store.best(for: mode)
         self.store = store
+        self.history = history
         self.onSaved = onSaved
     }
 
@@ -70,6 +72,8 @@ public final class Game {
             if rejection == nil {
                 store.save(result.hundredths, for: mode)
                 best = store.best(for: mode)
+                // Stats are an extra. If the phone is full, the run still counts.
+                try? history.add(RunRecord(result, date: .now))
                 onSaved()
             }
         }

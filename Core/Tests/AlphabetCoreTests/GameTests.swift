@@ -5,13 +5,17 @@ import Testing
 @MainActor
 @Suite final class GameTests {
     private let store: ScoreStore
+    private let file = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).jsonl")
+    private lazy var history = RunHistory(file: file)
     private var saves = 0
     private var now = ContinuousClock.now
-    private lazy var game = Game(mode: .noSpaces, store: store) { [unowned self] in saves += 1 }
+    private lazy var game = Game(mode: .noSpaces, store: store, history: history) { [unowned self] in saves += 1 }
 
     init() {
         store = ScoreStore(defaults: MemoryDefaults(), signingKey: { testKey })
     }
+
+    deinit { try? FileManager.default.removeItem(at: file) }
 
     private func type(_ keys: [Character], gap: Duration, external: Bool = false) {
         for key in keys {
@@ -72,6 +76,20 @@ import Testing
         now += .seconds(1)
         playAll()
         #expect(game.finish?.rejection == nil && game.best == 500)
+    }
+
+    @Test func onlyCountedRunsGoIntoTheHistory() {
+        playAll()
+        for (gap, external) in [(10, false), (80, false), (200, true)] {
+            now += .seconds(1)
+            playAll(gap: .milliseconds(gap), external: external)
+        }
+        now += .seconds(1)
+        type(Array("abc"), gap: .milliseconds(200))
+        game.restart()
+        playAll(gap: .milliseconds(300))
+        #expect(history.runs().map(\.hundredths) == [500, 750])
+        #expect(history.runs().first?.waits == Array(repeating: 200, count: 25))
     }
 
     @Test func modesKeepSeparateBests() {

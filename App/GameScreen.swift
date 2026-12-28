@@ -200,7 +200,7 @@ private struct TopBar: View {
     }
 }
 
-/// Used in the leaderboard. A game's mode is chosen in the main menu.
+/// Used in the leaderboard and the stats. A game's mode is chosen in the main menu.
 struct ModePicker: View {
     @Binding var mode: Mode
 

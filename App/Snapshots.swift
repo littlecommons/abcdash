@@ -38,7 +38,7 @@ enum Snapshots {
                         window.overrideUserInterfaceStyle = style
                         let host = UIHostingController(rootView: view.dynamicTypeSize(text))
                         host.safeAreaRegions = .container
-                        let bottom = state.hasPrefix("board") || state.hasPrefix("menu") ? 34 : phone.keyboard
+                        let bottom = ["board", "menu", "stats"].contains(where: state.hasPrefix) ? 34 : phone.keyboard
                         host.additionalSafeAreaInsets = UIEdgeInsets(top: phone.top, left: 0, bottom: bottom, right: 0)
                         window.rootViewController = host
                         window.isHidden = false
@@ -55,6 +55,7 @@ enum Snapshots {
         }
         UserDefaults.standard.removePersistentDomain(forName: suite)
         UserDefaults.standard.removePersistentDomain(forName: menuSuite)
+        try? FileManager.default.removeItem(at: .temporaryDirectory.appending(path: "\(suite).jsonl"))
         exit(0)
     }
 
@@ -68,6 +69,10 @@ enum Snapshots {
             ("4-best", screen(.noSpaces, runs: [0.21, 0.187])),
             ("5-slower", screen(.spaces, runs: [0.13, 0.145])),
             ("6-toofast", screen(.noSpaces, runs: [0.01])),
+            ("stats-1-empty", stats(runs: 0)),
+            ("stats-2-first", stats(runs: 1)),
+            ("stats-3-few", stats(runs: 3)),
+            ("stats-4-full", stats(runs: 60)),
             ("board-1-signedout", board(.signedOut)),
             ("board-2-offline", board(.offline)),
             ("board-3-times", board(.times((1...12).map {
@@ -82,6 +87,22 @@ enum Snapshots {
             .frame(maxWidth: .infinity, maxHeight: .infinity).background(.canvas))
     }
 
+    /// Made-up runs that get faster, with a few letters that stay slow.
+    private static func stats(runs count: Int) -> AnyView {
+        let runs = (0..<count).map { run in
+            let waits = (1..<26).map { 190 - run + ($0 * 37 + run * 53) % 60 + [11: 160, 16: 210, 21: 90, 24: 60][$0, default: 0] }
+            return RunRecord(RunResult(
+                mode: .noSpaces, hundredths: waits.reduce(0, +) / 10, mistakes: 0, slowestLetters: [],
+                letterWaits: waits, letterMisses: (0..<26).map { $0 == 16 && run % 4 == 0 ? 1 : 0 }
+            ), date: .now)
+        }
+        return AnyView(StatsContent(mode: .noSpaces, stats: Stats(runs: runs), best: runs.map(\.hundredths).min())
+            .frame(maxWidth: .infinity, maxHeight: .infinity).background(.canvas))
+    }
+
+    /// The snapshots never open the stats from these games, so nothing needs to be readable here.
+    private static let history = RunHistory(file: .temporaryDirectory.appending(path: "\(suite).jsonl"))
+
     private static func menu() -> AnyView {
         let key = SymmetricKey(size: .bits256)
         let defaults = UserDefaults(suiteName: menuSuite)!
@@ -89,7 +110,7 @@ enum Snapshots {
         let store = ScoreStore(defaults: defaults, signingKey: { key })
         store.save(487, for: .noSpaces)
         return AnyView(MainMenu(
-            game: Game(mode: .noSpaces, store: store) {}, sync: LeaderboardSync(store: store, sender: NoConnection()),
+            game: Game(mode: .noSpaces, store: store, history: history) {}, history: history, sync: LeaderboardSync(store: store, sender: NoConnection()),
             gameCenter: GameCenter(), appearance: .constant(.system)
         ) { _ in })
     }
@@ -99,7 +120,7 @@ enum Snapshots {
         defaults.removePersistentDomain(forName: suite)
         let key = SymmetricKey(size: .bits256)
         let store = ScoreStore(defaults: defaults, signingKey: { key })
-        let game = Game(mode: mode, store: store) {}
+        let game = Game(mode: mode, store: store, history: history) {}
         var now = ContinuousClock.now - .seconds(120)
         for gap in runs {
             now += .seconds(1)

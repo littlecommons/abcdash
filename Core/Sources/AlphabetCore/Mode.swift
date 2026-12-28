@@ -1,5 +1,5 @@
 /// The two ways to type the alphabet. Raw values are saved on the phone, so don't rename them.
-public enum Mode: String, CaseIterable, Sendable, Identifiable {
+public enum Mode: String, CaseIterable, Codable, Sendable, Identifiable {
     case noSpaces
     case spaces
 

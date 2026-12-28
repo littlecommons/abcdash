@@ -10,7 +10,7 @@ struct AbcdashApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(game: services.game, sync: services.sync, gameCenter: services.gameCenter)
+            RootView(game: services.game, history: services.history, sync: services.sync, gameCenter: services.gameCenter)
                 #if DEBUG
                 .task { await Snapshots.saveIfAsked() }
                 #endif
@@ -36,13 +36,14 @@ struct AbcdashApp: App {
 final class Services {
     let gameCenter = GameCenter()
     let sync: LeaderboardSync
+    let history = RunHistory(file: .applicationSupportDirectory.appending(path: "runs.jsonl"))
     let game: Game
 
     init() {
         let store = ScoreStore(signingKey: DeviceKey.load)
         let sync = LeaderboardSync(store: store, sender: gameCenter)
         self.sync = sync
-        game = Game(mode: .noSpaces, store: store) { sync.sendWaiting() }
+        game = Game(mode: .noSpaces, store: store, history: history) { sync.sendWaiting() }
     }
 }
 

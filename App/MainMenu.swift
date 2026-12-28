@@ -5,6 +5,7 @@ import SwiftUI
 /// the edge of the screen could trigger it in the middle of a run.
 struct RootView: View {
     let game: Game
+    let history: RunHistory
     let sync: LeaderboardSync
     let gameCenter: GameCenter
 
@@ -21,7 +22,7 @@ struct RootView: View {
                 }
                 .transition(.opacity)
             } else {
-                MainMenu(game: game, sync: sync, gameCenter: gameCenter, appearance: $appearance) { mode in
+                MainMenu(game: game, history: history, sync: sync, gameCenter: gameCenter, appearance: $appearance) { mode in
                     game.start(in: mode)
                     withAnimation(.snappy) { isPlaying = true }
                 }
@@ -42,12 +43,14 @@ struct RootView: View {
 
 struct MainMenu: View {
     let game: Game
+    let history: RunHistory
     let sync: LeaderboardSync
     let gameCenter: GameCenter
     @Binding var appearance: Appearance
     let play: (Mode) -> Void
 
     @State private var showsLeaderboard = false
+    @State private var showsStats = false
     @State private var showsSettings = false
 
     var body: some View {
@@ -61,6 +64,9 @@ struct MainMenu: View {
         .ignoresSafeArea(.keyboard)
         .sheet(isPresented: $showsLeaderboard) {
             LeaderboardSheet(mode: game.mode, sync: sync, gameCenter: gameCenter)
+        }
+        .sheet(isPresented: $showsStats) {
+            StatsSheet(mode: game.mode, best: game.best(in:), history: history)
         }
         .sheet(isPresented: $showsSettings) { SettingsSheet(appearance: $appearance) }
     }
@@ -84,6 +90,7 @@ struct MainMenu: View {
 
             VStack(spacing: 0) {
                 link("leaderboard", "trophy") { showsLeaderboard = true }
+                link("stats", "chart.xyaxis.line") { showsStats = true }
                 link("settings", "gearshape") { showsSettings = true }
             }
         }

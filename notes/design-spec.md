@@ -46,6 +46,16 @@ near the edge could trigger it.
   ([Apple's guidance](https://developer.apple.com/documentation/gamekit/creating-engaging-challenges-from-leaderboards))
 - The Game Center sign-in screen never appears by itself. It opens from the leaderboard.
 
+### Stats (owner's request, 2026-12-28)
+- Every counted run is added to a file on the phone (`runs.jsonl`): date, time, wait and wrong keys per
+  letter. It is never sent anywhere. Runs from before this feature aren't in it.
+- A letter's time is the wait since the letter before it, so A has none. In spaces mode it includes the space.
+- Letters use the middle value of the last 20 runs, so one pause doesn't make a letter look slow. They
+  appear after 5 runs.
+- Shading compares each letter with the player's own usual letter: from 1.2, 1.5 and 2 times as slow. The
+  time is always written under the letter, so shading is never the only sign.
+- The trend shows the last 50 runs. A run over 1.5 times the usual time goes off the top of the chart.
+
 ## 5. Where each fact lives
 | Question | Place |
 | --- | --- |
@@ -55,6 +65,7 @@ near the edge could trigger it.
 | Was that a record? Where was I slow? | The same line, plus the marked letters, after a run |
 | Did my score go up? | One quiet line after a run |
 | How do I compare? | The leaderboard sheet |
+| Am I getting faster? Which letters slow me down? | The stats sheet, from the menu |
 | Which mode? | The main menu |
 | Which look, which app icon? | Settings, under the leaderboard in the menu |
 
@@ -96,7 +107,9 @@ Only the free space decides the layout, never the kind of iPhone.
 ## 8. States
 | State | What shows |
 | --- | --- |
-| Menu | Both modes with their best times, leaderboard, settings |
+| Menu | Both modes with their best times, leaderboard, stats, settings |
+| Stats | Best, average of the last 10, number of runs, letters, trend |
+| Stats with no runs / under 5 runs / 1 run | What is missing and how many runs it takes |
 | Settings | auto/light/dark, the five app icons and a contact email (hello@getdemora.app) |
 | Ready | "type a to start" and the best time, if there is one |
 | Running | Timer, start over, and mistakes once there are any |
@@ -113,6 +126,7 @@ Only the free space decides the layout, never the kind of iPhone.
 | D5 | External keyboards don't count | They are much faster than thumbs, so rankings would be unfair |
 | D6 | Third-party keyboards off | They can add keys that type a whole alphabet |
 | D7 | All-time leaderboards | Simple. A weekly one can be added later |
+| D8 | Stats per mode, no all-time average | The modes aren't comparable, and an all-time average barely moves after many runs |
 
 ## 10. Out of scope
-Sounds, sharing, history, achievements, iPad layout, other alphabets and translations.
+Sounds, sharing, streaks, daily and weekly stats, achievements, iPad layout, other alphabets and translations.
