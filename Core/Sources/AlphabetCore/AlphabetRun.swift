@@ -16,6 +16,8 @@ public struct AlphabetRun: Sendable {
     private let keys: [Character]
     private var position = 0
     private var letterTimes: [ContinuousClock.Instant] = []
+    /// Every correct key, spaces included.
+    private var keyTimes: [ContinuousClock.Instant] = []
 
     public init(mode: Mode) {
         self.mode = mode
@@ -43,6 +45,7 @@ public struct AlphabetRun: Sendable {
         let start = startedAt ?? now
         startedAt = start
         position += 1
+        keyTimes.append(now)
         if nextKey != " " { letterTimes.append(now) }
         guard position == keys.count else { return .correct }
 
@@ -51,7 +54,8 @@ public struct AlphabetRun: Sendable {
             mode: mode,
             hundredths: (now - start).wholeHundredths,
             mistakes: mistakes,
-            slowestLetters: slowestLetters()
+            slowestLetters: slowestLetters(),
+            isTooEven: Rhythm.isTooEven(keyTimes)
         ))
     }
 
@@ -77,12 +81,15 @@ public struct RunResult: Equatable, Sendable {
     public let hundredths: Int
     public let mistakes: Int
     public let slowestLetters: [Character]
+    /// More regular than a hand can be at that speed.
+    public let isTooEven: Bool
 
-    public init(mode: Mode, hundredths: Int, mistakes: Int, slowestLetters: [Character]) {
+    public init(mode: Mode, hundredths: Int, mistakes: Int, slowestLetters: [Character], isTooEven: Bool = false) {
         self.mode = mode
         self.hundredths = hundredths
         self.mistakes = mistakes
         self.slowestLetters = slowestLetters
+        self.isTooEven = isTooEven
     }
 
     /// Why a run isn't saved or ranked, or nil when it counts.
@@ -90,11 +97,12 @@ public struct RunResult: Equatable, Sendable {
         if usedExternalKeyboard { return .externalKeyboard }
         if hundredths < mode.believableTimes.lowerBound { return .tooFast }
         if hundredths > mode.believableTimes.upperBound { return .tooSlow }
+        if isTooEven { return .tooEven }
         return nil
     }
 
     public enum Rejection: Sendable {
-        case externalKeyboard, tooFast, tooSlow
+        case externalKeyboard, tooFast, tooSlow, tooEven
     }
 }
 

@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Testing
 @testable import AlphabetCore
@@ -11,11 +12,13 @@ final class MemoryDefaults: UserDefaults {
     override func removeObject(forKey key: String) { values[key] = nil }
 }
 
+let testKey = SymmetricKey(size: .bits256)
+
 private func emptyDefaults() -> UserDefaults { MemoryDefaults() }
 
 @Suite struct ScoreStoreTests {
     @Test func keepsTheFastestTimePerMode() {
-        let store = ScoreStore(defaults: emptyDefaults())
+        let store = ScoreStore(defaults: emptyDefaults(), signingKey: { testKey })
         #expect(store.best(for: .noSpaces) == nil)
         for time in [500, 420, 460] { store.save(time, for: .noSpaces) }
         store.save(900, for: .spaces)
@@ -25,13 +28,13 @@ private func emptyDefaults() -> UserDefaults { MemoryDefaults() }
 
     @Test func survivesARelaunch() {
         let defaults = emptyDefaults()
-        ScoreStore(defaults: defaults).save(420, for: .noSpaces)
-        #expect(ScoreStore(defaults: defaults).best(for: .noSpaces) == 420)
-        #expect(ScoreStore(defaults: defaults).pending(for: .noSpaces) == 420)
+        ScoreStore(defaults: defaults, signingKey: { testKey }).save(420, for: .noSpaces)
+        #expect(ScoreStore(defaults: defaults, signingKey: { testKey }).best(for: .noSpaces) == 420)
+        #expect(ScoreStore(defaults: defaults, signingKey: { testKey }).pending(for: .noSpaces) == 420)
     }
 
     @Test func sendingKeepsTheBestAndABetterUnsentTime() {
-        let store = ScoreStore(defaults: emptyDefaults())
+        let store = ScoreStore(defaults: emptyDefaults(), signingKey: { testKey })
         store.save(500, for: .noSpaces)
         store.save(420, for: .noSpaces)
         store.markSent(500, for: .noSpaces)
@@ -42,7 +45,7 @@ private func emptyDefaults() -> UserDefaults { MemoryDefaults() }
 
     @Test func impossibleOrDamagedTimesAreNeverUsed() {
         let defaults = emptyDefaults()
-        let store = ScoreStore(defaults: defaults)
+        let store = ScoreStore(defaults: defaults, signingKey: { testKey })
         store.save(3, for: .noSpaces)
         #expect(store.best(for: .noSpaces) == nil && store.pending(for: .noSpaces) == nil)
         defaults.set("fast", forKey: "best.noSpaces")
@@ -50,6 +53,44 @@ private func emptyDefaults() -> UserDefaults { MemoryDefaults() }
         #expect(store.best(for: .noSpaces) == nil && store.pending(for: .noSpaces) == nil)
         store.save(420, for: .noSpaces)
         #expect(store.best(for: .noSpaces) == 420)
+    }
+
+    @Test func aWaitingTimeCanNotBeEditedCopiedOrMovedToAnotherPhone() throws {
+        let defaults = emptyDefaults()
+        let store = ScoreStore(defaults: defaults, signingKey: { testKey })
+        store.save(420, for: .noSpaces)
+        let saved = try #require(defaults.object(forKey: "pending.noSpaces") as? String)
+        let signature = try #require(saved.split(separator: ".").last)
+
+        // A better time with the old signature, and every unsigned way to write one.
+        for forged: Any in ["160.\(signature)", "160.", "160", "0420.\(signature)x", ".\(signature)", 160, ["160"]] {
+            defaults.set(forged, forKey: "pending.noSpaces")
+            #expect(store.pending(for: .noSpaces) == nil)
+        }
+        // The time from one mode moved to the other.
+        defaults.set(saved, forKey: "pending.spaces")
+        #expect(store.pending(for: .spaces) == nil)
+        // The untouched value on a phone with another key, and then where it belongs.
+        defaults.set(saved, forKey: "pending.noSpaces")
+        let otherKey = SymmetricKey(size: .bits256)
+        let otherPhone = ScoreStore(defaults: defaults, signingKey: { otherKey })
+        #expect(otherPhone.pending(for: .noSpaces) == nil && otherPhone.best(for: .noSpaces) == 420)
+        #expect(store.pending(for: .noSpaces) == 420)
+        // A forged value doesn't stop the next real run from being queued.
+        defaults.set(160, forKey: "pending.noSpaces")
+        store.save(500, for: .noSpaces)
+        #expect(store.pending(for: .noSpaces) == 500 && store.best(for: .noSpaces) == 420)
+    }
+
+    @Test func aWaitingTimeSurvivesAKeyThatCanNotBeReadForAWhile() {
+        let defaults = emptyDefaults()
+        let store = ScoreStore(defaults: defaults, signingKey: { testKey })
+        store.save(300, for: .noSpaces)
+        let locked = ScoreStore(defaults: defaults, signingKey: { nil })
+        #expect(locked.pending(for: .noSpaces) == nil)
+        locked.save(500, for: .noSpaces)
+        locked.markSent(300, for: .noSpaces)
+        #expect(store.pending(for: .noSpaces) == 300 && store.best(for: .noSpaces) == 300)
     }
 }
 
@@ -73,7 +114,7 @@ private final class FakeGameCenter: ScoreSender {
 
 @MainActor
 @Suite struct LeaderboardSyncTests {
-    private let store = ScoreStore(defaults: emptyDefaults())
+    private let store = ScoreStore(defaults: emptyDefaults(), signingKey: { testKey })
     private let gameCenter = FakeGameCenter()
 
     private func settle() async { for _ in 0..<50 { await Task.yield() } }
@@ -87,6 +128,18 @@ private final class FakeGameCenter: ScoreSender {
         await settle()
         #expect(gameCenter.sent == [420])
         #expect(store.pending(for: .noSpaces) == nil && sync.status(for: .noSpaces) == .nothingWaiting)
+    }
+
+    @Test func aForgedTimeIsNeverSent() async {
+        let defaults = emptyDefaults()
+        defaults.set(160, forKey: "pending.noSpaces")
+        defaults.set(160, forKey: "best.noSpaces")
+        defaults.set("260.AAAA", forKey: "pending.spaces")
+        let sync = LeaderboardSync(store: ScoreStore(defaults: defaults, signingKey: { testKey }), sender: gameCenter)
+        sync.isOnline = true
+        sync.sendWaiting()
+        await settle()
+        #expect(gameCenter.sent.isEmpty)
     }
 
     @Test func nothingIsSentWhenNothingIsWaiting() async {

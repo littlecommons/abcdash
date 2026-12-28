@@ -2,7 +2,7 @@
 
 ## Start here
 - **State:** built and committed locally on `main`. Nothing is pushed, uploaded or registered with Apple.
-- **Checks:** 40 logic tests pass. The iPhone Release build succeeds without signing.
+- **Checks:** 49 logic tests pass. The iPhone Release build succeeds without signing.
 - **Run it:** open `Abcdash.xcodeproj`, choose your iPhone, press Run.
 - **What to try, in order:**
   1. Type the alphabet in both modes. Check that the clock feels right and the keyboard is up from the start.
@@ -47,17 +47,25 @@ A reviewer that didn't write the code found these.
 | "No mistakes" showed during a run | Mistakes show only once there are any | Pictures |
 | Your own leaderboard row could be missed or doubled | Matched by player, then by rank and time | Needs live Game Center |
 
-## Cheating (checked in the code 2026-12-28)
+## Cheating (updated 2026-12-28)
 **Blocked:** paste, dictation, swipe and autocomplete, third-party keyboards, changing the phone's clock,
 skipping letters, times under the minimum. External keyboards are timed but not ranked.
 
-**Still possible**
-| Way | Who could | What would help |
+**Closed on the owner's request**
+| Gap | What was done | Limit |
 | --- | --- | --- |
-| Editing the saved time in an iPhone backup on a computer, then restoring it. `pending` is plain, unsigned data | Someone technical, no jailbreak | Sign saved times with a key that never leaves the phone |
-| A script or device that taps the keys. Anything at or over the minimum time is accepted | Someone technical | Check the rhythm of the run, higher minimum times |
-| An external keyboard, or iPhone Mirroring, that the app doesn't notice (untested) | Anyone, if it works | Also detect hardware key events. Test on a phone |
-| A modified app or jailbroken phone sending any time to Game Center | An expert | Only a server of our own that checks each run, and even that isn't complete |
+| Editing the waiting time in an iPhone backup | It is signed with a Keychain key that never leaves the phone. Unsigned, edited, copied or moved times are never sent | An unsent time doesn't move to a new iPhone. The best time still shows |
+| A script or tapping machine | Runs faster than 0.2 s a key are rejected when every key stays within 20 ms of a steady beat, or under 0.12 s a key when 80% of the waits match | A machine that imitates uneven human typing still passes. The limits come from simulations, not recorded players, and lean towards letting runs count |
+| A keyboard the app doesn't notice | Physical key presses are now detected as well as connected keyboards | iPhone Mirroring and a real keyboard still need a try on a phone |
 
-**After the fact:** App Store Connect can remove scores and block players in the top 100
-([Apple](https://developer.apple.com/help/app-store-connect/configure-game-center/manage-scores-and-players)).
+**Still possible:** a modified app or jailbroken phone can send any time to Game Center. Only a server of
+our own would help, and even that isn't complete. App Store Connect can remove scores and block players
+in the top 100 ([Apple](https://developer.apple.com/help/app-store-connect/configure-game-center/manage-scores-and-players)).
+
+**Review fixes:** a waiting time could be overwritten while the Keychain was unreadable; the first rhythm
+limits could reject steady honest players and miss machines rounded to the screen refresh; the key
+lookup accepted a key planted through a backup. All fixed; the first two have tests.
+
+## Open: iPhone Duo
+Drawn at both Duo sizes with estimated keyboard heights, the last letters and Start over fall behind the
+keyboard. Not fixed yet, waiting for the owner.

@@ -41,7 +41,7 @@ final class Services {
     let game: Game
 
     init() {
-        let store = ScoreStore()
+        let store = ScoreStore(signingKey: DeviceKey.load)
         let sync = LeaderboardSync(store: store, sender: gameCenter)
         let mode = UserDefaults.standard.string(forKey: "mode").flatMap(Mode.init) ?? .noSpaces
         self.sync = sync

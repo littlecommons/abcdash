@@ -21,9 +21,13 @@ struct KeyCatcher: UIViewRepresentable {
     final class KeyView: UIView, UIKeyInput {
         var onKey: (String, ContinuousClock.Instant, Bool) -> Void = { _, _, _ in }
         var isActive = false
+        /// The last key press that came from a real keyboard. Keys on the screen don't report presses.
+        private var hardwareKeyAt: ContinuousClock.Instant?
 
         override init(frame: CGRect) {
             super.init(frame: frame)
+            // Asking once starts keyboard detection now, so it is ready before the first run.
+            _ = GCKeyboard.coalesced
             // Game Center's own screens can live in another window. Take the keyboard back after them.
             NotificationCenter.default.addObserver(
                 self, selector: #selector(windowBecameKey), name: UIWindow.didBecomeKeyNotification, object: nil
@@ -55,7 +59,14 @@ struct KeyCatcher: UIViewRepresentable {
         func deleteBackward() {}
 
         func insertText(_ text: String) {
-            onKey(text, .now, GCKeyboard.coalesced != nil)
+            let now = ContinuousClock.now
+            let fromHardware = hardwareKeyAt.map { now - $0 < .seconds(1) } ?? false
+            onKey(text, now, fromHardware || GCKeyboard.coalesced != nil)
+        }
+
+        override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+            if presses.contains(where: { $0.key != nil }) { hardwareKeyAt = .now }
+            super.pressesBegan(presses, with: event)
         }
 
         // MARK: UITextInputTraits

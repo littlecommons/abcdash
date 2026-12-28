@@ -1,5 +1,6 @@
 #if DEBUG
 import AlphabetCore
+import CryptoKit
 import SwiftUI
 
 /// Saves pictures of the main states when launched with `-snapshots <folder>`. Debug builds only.
@@ -76,13 +77,14 @@ enum Snapshots {
     private static func screen(_ mode: Mode, runs: [Double], partial: Int = 0, wrong: Int = 0) -> AnyView {
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
-        let store = ScoreStore(defaults: defaults)
+        let key = SymmetricKey(size: .bits256)
+        let store = ScoreStore(defaults: defaults, signingKey: { key })
         let game = Game(mode: mode, store: store) {}
         var now = ContinuousClock.now - .seconds(120)
         for gap in runs {
             now += .seconds(1)
             for (index, key) in mode.keys.enumerated() {
-                now += .seconds(gap * ([9, 16, 24].contains(index) ? 2.5 : 1))
+                now += .seconds(gap * ([9, 16, 24].contains(index) ? 2.5 : [0.8, 1, 1.2][index % 3]))
                 game.type(String(key), at: now, externalKeyboard: false)
             }
         }

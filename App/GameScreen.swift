@@ -167,7 +167,7 @@ private struct ScoreLine: View {
         }
         switch finish.rejection {
         case .externalKeyboard: return Text("Practice run")
-        case .tooFast, .tooSlow: return Text("This run doesn’t count")
+        case .tooFast, .tooSlow, .tooEven: return Text("This run doesn’t count")
         case nil: break
         }
         let time = finish.result.hundredths
@@ -182,6 +182,7 @@ private struct ScoreLine: View {
         case .externalKeyboard: return Text("Only the on-screen keyboard counts")
         case .tooFast: return Text("Too fast to be typed by hand")
         case .tooSlow: return Text("Runs over 10 minutes aren’t saved")
+        case .tooEven: return Text("The rhythm was too even to be typed by hand")
         case nil: break
         }
         guard finish != nil else { return Text(verbatim: " ") }

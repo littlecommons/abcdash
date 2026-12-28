@@ -27,7 +27,7 @@ and it stops. There is no menu in front of the game.
 | Starting over mid-run | A "Start over" button just above the keyboard, where "Go again" appears later. A tap within 0.25 s of a key press is ignored, because it is a thumb that missed its key. |
 | Clock | Monotonic (`ContinuousClock`). Changing the phone's time has no effect. |
 | Precision | Hundredths of a second, rounded down. The app and the leaderboard show the same number. |
-| Impossible times | Under 1.50 s (no spaces) or 2.50 s (spaces) is rejected. So is anything over 10 minutes. |
+| Impossible times | Under 1.50 s (no spaces) or 2.50 s (spaces) is rejected. So is anything over 10 minutes, and fast typing that is as even as a machine. |
 
 ## 4. Offline and leaderboard
 - The game, timing and personal bests never touch the network.

@@ -10,7 +10,7 @@ import Testing
     private lazy var game = Game(mode: .noSpaces, store: store) { [unowned self] in saves += 1 }
 
     init() {
-        store = ScoreStore(defaults: MemoryDefaults())
+        store = ScoreStore(defaults: MemoryDefaults(), signingKey: { testKey })
     }
 
     private func type(_ keys: [Character], gap: Duration, external: Bool = false) {
@@ -56,6 +56,12 @@ import Testing
     @Test func impossiblyFastRunsAreShownButNotSaved() {
         playAll(gap: .milliseconds(10))
         #expect(game.finish?.rejection == .tooFast && game.finish?.isNewBest == false)
+        #expect(game.best == nil && store.pending(for: .noSpaces) == nil && saves == 0)
+    }
+
+    @Test func aScriptedRunIsShownButNotSaved() {
+        playAll(gap: .milliseconds(80))
+        #expect(game.finish?.result.hundredths == 200 && game.finish?.rejection == .tooEven)
         #expect(game.best == nil && store.pending(for: .noSpaces) == nil && saves == 0)
     }
 
