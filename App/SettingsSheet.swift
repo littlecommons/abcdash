@@ -56,8 +56,8 @@ struct SettingsSheet: View {
                     }
                     VStack(alignment: .leading, spacing: 0) {
                         heading("contact")
-                        Link(destination: URL(string: "mailto:hello@getdemora.app")!) {
-                            Text(verbatim: "hello@getdemora.app")
+                        Link(destination: URL(string: "mailto:abcdash@littlecommons.org")!) {
+                            Text(verbatim: "abcdash@littlecommons.org")
                                 .frame(minHeight: 44)
                                 .contentShape(.rect)
                         }

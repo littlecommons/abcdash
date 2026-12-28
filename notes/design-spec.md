@@ -110,7 +110,7 @@ Only the free space decides the layout, never the kind of iPhone.
 | Menu | Both modes with their best times, leaderboard, stats, settings |
 | Stats | Best, average of the last 10, number of runs, letters, trend |
 | Stats with no runs / under 5 runs / 1 run | What is missing and how many runs it takes |
-| Settings | auto/light/dark, the five app icons and a contact email (hello@getdemora.app) |
+| Settings | auto/light/dark, the five app icons and a contact email (abcdash@littlecommons.org) |
 | Ready | "type a to start" and the best time, if there is one |
 | Running | Timer, start over, and mistakes once there are any |
 | Finished | Final time, new best or the gap to it, slowest letters, sending status, go again |
