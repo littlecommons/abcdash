@@ -44,4 +44,7 @@ with the app. Players only see them once Apple approves them. Before that, test 
 prerelease leaderboard.
 
 ## 5. Still missing for a release
-Screenshots, description, keywords, privacy answers, age rating, a support page and a privacy page.
+Screenshots, description, keywords, privacy answers and age rating.
+
+The support and privacy pages are written (`docs/support.html` and `docs/privacy.html`) but not online yet.
+Once the website is published, use their addresses for the support URL and the privacy policy URL.

@@ -18,6 +18,8 @@ The name is written in lowercase: **abcdash** (owner, 2026-12-27). See "Changing
 | --- | --- |
 | `Core/` | The rules, timing, personal bests and send queue, with tests. No interface or network code. |
 | `App/` | The screens, the keyboard input and Game Center (`GameCenter.swift` only). |
+| `docs/` | The website: home, privacy policy and support. Plain HTML, made for GitHub Pages. |
+| `notes/` | Design rules, decisions and known limits. |
 | `App/Snapshots.swift` | Debug builds only. Saves pictures of each state. |
 | `generate_project.py` | Rebuilds the Xcode project. Run it after adding a file or changing a build setting. |
 | `tools/make_icon.swift` | Draws the app icon and the leaderboard images. |

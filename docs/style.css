@@ -1,0 +1,88 @@
+/* abcdash site: plain CSS, no scripts, no outside fonts. Colours follow the app, the wordmark its icon. */
+:root {
+  --canvas: #f8f0e1;
+  --ink: #2b1d16;
+  --quiet: #6b594c;
+  --accent: #be3510;
+  --rule: #e2d5bf;
+  --layer-1: #a63a1c;
+  --layer-2: #e8481f;
+  --layer-3: #e6a23a;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0e1014;
+    --ink: #f2f4f7;
+    --quiet: #a3a9b5;
+    --accent: #ff6a3d;
+    --rule: #2a2e37;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 18px/1.55 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2 { line-height: 1.15; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+.wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+
+.nav { display: flex; gap: 24px; justify-content: flex-end; align-items: center; min-height: 76px; }
+.nav a { color: var(--ink); text-decoration: none; padding: 10px 0; }
+.nav a:hover, .nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+.nav .home { margin-right: auto; font-weight: 800; font-size: 22px; }
+
+/* Home */
+.wordmark { margin: 28px 0 0; }
+.wordmark svg { width: 100%; }
+.wordmark .front { fill: var(--ink); }
+.wordmark .back-1 { fill: var(--layer-1); }
+.wordmark .back-2 { fill: var(--layer-2); }
+.wordmark .back-3 { fill: var(--layer-3); }
+/* The dash is a typing cursor. It blinks three times, then stays. */
+.cursor { animation: blink 1s step-end 0.6s 3; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+.intro { display: grid; grid-template-columns: 1fr 320px; gap: 48px 72px; align-items: start; padding: 64px 0 88px; }
+.lede { margin: 24px 0 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.18; font-weight: 700; letter-spacing: -0.01em; max-width: 15em; }
+.intro p + p { margin: 20px 0 0; color: var(--quiet); max-width: 32em; }
+.intro .soon { color: var(--accent); font-weight: 700; }
+.phone { border: 1px solid var(--rule); border-radius: 44px; }
+
+.modes { padding: 0 0 88px; display: grid; gap: 56px; }
+.modes h2 { margin: 0; font-size: 22px; }
+.modes .letters { margin: 6px 0 10px; font-size: clamp(27px, 4.4vw, 46px); line-height: 1.2; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; text-wrap: wrap; }
+.modes p { margin: 0; color: var(--quiet); max-width: 36em; }
+
+/* Privacy and support */
+.page { max-width: 680px; padding: 32px 0 88px; }
+.page h1 { margin: 0 0 8px; font-size: clamp(36px, 6vw, 52px); font-weight: 800; letter-spacing: -0.01em; }
+.page h2 { margin: 40px 0 8px; font-size: 22px; }
+.page p { margin: 0 0 12px; }
+.page ul { margin: 0 0 12px; padding-left: 22px; }
+.page li { margin-bottom: 6px; }
+.page .meta { color: var(--quiet); margin-bottom: 32px; }
+.email { font-size: clamp(22px, 5vw, 30px); font-weight: 700; overflow-wrap: anywhere; }
+
+.footer { border-top: 1px solid var(--rule); color: var(--quiet); font-size: 16px; }
+.footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 24px 0 48px; }
+.footer a { color: inherit; padding: 6px 0; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .wordmark { margin-top: 12px; }
+  .intro { grid-template-columns: 1fr; padding: 44px 0 64px; }
+  .lede { margin-top: 0; }
+  .phone { width: min(300px, 100%); margin-inline: auto; border-radius: 40px; }
+  .modes { padding-bottom: 64px; gap: 44px; }
+}
