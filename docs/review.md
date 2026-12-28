@@ -2,7 +2,7 @@
 
 ## Start here
 - **State:** built and committed locally on `main`. Nothing is pushed, uploaded or registered with Apple.
-- **Checks:** 37 logic tests pass. The iPhone Release build succeeds without signing.
+- **Checks:** 40 logic tests pass. The iPhone Release build succeeds without signing.
 - **Run it:** open `Abcdash.xcodeproj`, choose your iPhone, press Run.
 - **What to try, in order:**
   1. Type the alphabet in both modes. Check that the clock feels right and the keyboard is up from the start.
@@ -31,7 +31,7 @@ No iPhone Simulator is installed and the iPhone wasn't connected, so none of thi
 - The app is in English only.
 - Times belong to the phone, not to a Game Center account. If two people share a phone, an unsent time
   goes to whoever signs in next.
-- A determined cheater can still send a fake time from a modified phone. Game Center has no full defence.
+- Cheating is hard for a normal player, not impossible. See "Cheating" below.
 
 ## Review fixes (2026-12-27)
 A reviewer that didn't write the code found these.
@@ -46,3 +46,18 @@ A reviewer that didn't write the code found these.
 | No scene manifest in the app's settings, which newer iOS versions may need | Added, as in Xcode's own template | Seen in the built app |
 | "No mistakes" showed during a run | Mistakes show only once there are any | Pictures |
 | Your own leaderboard row could be missed or doubled | Matched by player, then by rank and time | Needs live Game Center |
+
+## Cheating (checked in the code 2026-12-28)
+**Blocked:** paste, dictation, swipe and autocomplete, third-party keyboards, changing the phone's clock,
+skipping letters, times under the minimum. External keyboards are timed but not ranked.
+
+**Still possible**
+| Way | Who could | What would help |
+| --- | --- | --- |
+| Editing the saved time in an iPhone backup on a computer, then restoring it. `pending` is plain, unsigned data | Someone technical, no jailbreak | Sign saved times with a key that never leaves the phone |
+| A script or device that taps the keys. Anything at or over the minimum time is accepted | Someone technical | Check the rhythm of the run, higher minimum times |
+| An external keyboard, or iPhone Mirroring, that the app doesn't notice (untested) | Anyone, if it works | Also detect hardware key events. Test on a phone |
+| A modified app or jailbroken phone sending any time to Game Center | An expert | Only a server of our own that checks each run, and even that isn't complete |
+
+**After the fact:** App Store Connect can remove scores and block players in the top 100
+([Apple](https://developer.apple.com/help/app-store-connect/configure-game-center/manage-scores-and-players)).

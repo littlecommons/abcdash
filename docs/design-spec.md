@@ -24,6 +24,7 @@ and it stops. There is no menu in front of the game.
 | Paste, dictation, swipe typing, autocorrect | One key press may enter one character only. Longer text is treated as a wrong key. The game has no text field to paste into. |
 | Other keyboards | Third-party keyboard apps are turned off inside the game. Runs with an external keyboard are timed but not saved or ranked. |
 | Leaving the app mid-run | The run is cancelled. |
+| Starting over mid-run | A "Start over" button just above the keyboard, where "Go again" appears later. A tap within 0.25 s of a key press is ignored, because it is a thumb that missed its key. |
 | Clock | Monotonic (`ContinuousClock`). Changing the phone's time has no effect. |
 | Precision | Hundredths of a second, rounded down. The app and the leaderboard show the same number. |
 | Impossible times | Under 1.50 s (no spaces) or 2.50 s (spaces) is rejected. So is anything over 10 minutes. |
@@ -73,7 +74,7 @@ and it stops. There is no menu in front of the game.
 | State | What shows |
 | --- | --- |
 | Ready | "Type A to start" and the best time, if there is one |
-| Running | Timer, and mistakes once there are any |
+| Running | Timer, Start over, and mistakes once there are any |
 | Finished | Final time, new best or the gap to it, slowest letters, sending status, Go again |
 | Leaderboard loading / empty / offline / signed out / failed | One plain sentence and one action where an action helps |
 

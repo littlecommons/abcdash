@@ -92,4 +92,28 @@ import Testing
         game.restart()
         #expect(game.totalMistakes == 2 && game.run.mistakes == 0)
     }
+
+    @Test func startOverResetsARunAndTheNextOneIsClean() {
+        type(["a", "b", "x"], gap: .milliseconds(200), external: true)
+        now += .milliseconds(400)
+        game.startOver(at: now)
+        #expect(!game.run.isRunning && game.run.lettersTyped == 0 && game.run.mistakes == 0)
+        #expect(game.finish == nil && saves == 0 && game.mode == .noSpaces)
+        playAll()
+        #expect(game.finish?.rejection == nil && game.best == 500)
+    }
+
+    @Test func aStrayTapWhileTypingDoesNotStartOver() {
+        type(["a", "b"], gap: .milliseconds(200))
+        game.startOver(at: now + .milliseconds(100))
+        #expect(game.run.lettersTyped == 2)
+        game.startOver(at: now + .milliseconds(250))
+        #expect(game.run.lettersTyped == 0)
+    }
+
+    @Test func startOverLeavesAResultAlone() {
+        playAll()
+        game.startOver(at: now + .seconds(1))
+        #expect(game.finish != nil && game.best == 500)
+    }
 }

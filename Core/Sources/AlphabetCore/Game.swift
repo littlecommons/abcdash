@@ -28,6 +28,7 @@ public final class Game {
     @ObservationIgnored private let onSaved: () -> Void
     @ObservationIgnored private var usedExternalKeyboard = false
     @ObservationIgnored private var finishedAt: ContinuousClock.Instant?
+    @ObservationIgnored private var lastKeyAt: ContinuousClock.Instant?
 
     /// `onSaved` runs after a counted time is safely on the phone. It must not block.
     public init(mode: Mode, store: ScoreStore, onSaved: @escaping () -> Void) {
@@ -51,6 +52,7 @@ public final class Game {
         // The short pause keeps leftover key presses from wiping the result off the screen.
         if let finishedAt, now - finishedAt > .milliseconds(600), text.lowercased() == "a" { restart() }
 
+        lastKeyAt = now
         let outcome = run.type(text, at: now)
         if run.startedAt != nil && externalKeyboard { usedExternalKeyboard = true }
 
@@ -72,6 +74,14 @@ public final class Game {
     }
 
     public func restart() { restart(in: mode) }
+
+    /// The button shown during a run. It sits right above the keyboard, so a tap that lands within a
+    /// moment of a key press is a thumb that missed its key, and must not throw the run away.
+    public func startOver(at now: ContinuousClock.Instant) {
+        guard run.isRunning else { return }
+        if let lastKeyAt, now - lastKeyAt < .milliseconds(250) { return }
+        restart()
+    }
 
     /// Leaving the app cancels a run in progress. A finished result stays on screen.
     public func leftApp() {

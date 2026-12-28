@@ -80,7 +80,8 @@ private struct GameLayout: View {
                 isRunning: game.run.isRunning,
                 mistakes: game.run.mistakes,
                 slowest: game.finish?.result.slowestLetters,
-                restart: game.restart
+                restart: game.restart,
+                startOver: { game.startOver(at: .now) }
             )
         }
         .padding(.horizontal, 20)
@@ -201,6 +202,7 @@ private struct BottomLine: View {
     /// Set once the run is finished.
     let slowest: [Character]?
     let restart: () -> Void
+    let startOver: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
@@ -219,6 +221,8 @@ private struct BottomLine: View {
                 }
             } else if isRunning {
                 if mistakes > 0 { MistakeCount(mistakes: mistakes) }
+                Spacer(minLength: 0)
+                StartOverButton(action: startOver)
             } else {
                 Text(mode == .spaces ? "Type A to start, with a space between letters" : "Type A to start")
                     .multilineTextAlignment(.center)
@@ -251,6 +255,25 @@ private struct GoAgainButton: View {
             .buttonStyle(.plain)
             .fixedSize()
             .accessibilityHint("You can also type A")
+    }
+}
+
+/// Quieter than "Go again", but in the same place, so the thumb learns one spot.
+private struct StartOverButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label("Start over", systemImage: "arrow.counterclockwise")
+                .font(.headline)
+                .foregroundStyle(.ink)
+                .padding(.horizontal, 18)
+                .frame(minHeight: 48)
+                .background(.quaternary, in: .capsule)
+                .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .fixedSize()
     }
 }
 
