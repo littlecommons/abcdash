@@ -97,7 +97,7 @@ Only the free space decides the layout, never the kind of iPhone.
 | State | What shows |
 | --- | --- |
 | Menu | Both modes with their best times, leaderboard, settings |
-| Settings | auto/light/dark and the five app icons |
+| Settings | auto/light/dark, the five app icons and a contact email (hello@getdemora.app) |
 | Ready | "type a to start" and the best time, if there is one |
 | Running | Timer, start over, and mistakes once there are any |
 | Finished | Final time, new best or the gap to it, slowest letters, sending status, go again |

@@ -54,6 +54,16 @@ struct SettingsSheet: View {
                         heading("app icon")
                         IconPicker()
                     }
+                    VStack(alignment: .leading, spacing: 0) {
+                        heading("contact")
+                        Link(destination: URL(string: "mailto:hello@getdemora.app")!) {
+                            Text(verbatim: "hello@getdemora.app")
+                                .frame(minHeight: 44)
+                                .contentShape(.rect)
+                        }
+                        .foregroundStyle(.accent)
+                        .accessibilityHint("Writes an email")
+                    }
                 }
                 .padding(20)
                 .frame(maxWidth: 560)
