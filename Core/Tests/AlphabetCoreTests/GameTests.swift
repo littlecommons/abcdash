@@ -76,12 +76,23 @@ import Testing
 
     @Test func modesKeepSeparateBests() {
         playAll()
-        game.mode = .spaces
+        game.start(in: .spaces)
         #expect(game.best == nil && game.finish == nil)
         playAll()
         #expect(game.best == 1000)
-        game.mode = .noSpaces
+        game.start(in: .noSpaces)
         #expect(game.best == 500)
+        #expect(game.best(in: .noSpaces) == 500 && game.best(in: .spaces) == 1000)
+    }
+
+    @Test func openingTheSameModeAgainStartsFresh() {
+        type(["a", "x"], gap: .milliseconds(200), external: true)
+        game.start(in: .noSpaces)
+        #expect(!game.run.isRunning && game.run.mistakes == 0)
+        playAll()
+        #expect(game.finish?.rejection == nil)
+        game.start(in: .noSpaces)
+        #expect(game.finish == nil && game.best == 500)
     }
 
     @Test func leavingCancelsARunButKeepsAResult() {

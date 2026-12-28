@@ -15,6 +15,16 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "AECCDA4A0709B86BE8807B31";
 		};
+		"3753B70ACAC0A27065478BFA" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Appearance.swift";
+			"sourceTree" = "<group>";
+		};
+		"E18C887015D9B9975FA8B1C6" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "3753B70ACAC0A27065478BFA";
+		};
 		"1E3E8C4588AB61BCFBE35AC5" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -75,6 +85,26 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "003B64BB949B97E62CA75605";
 		};
+		"74EB825D0B1CA8717BF4EEFF" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "MainMenu.swift";
+			"sourceTree" = "<group>";
+		};
+		"2FA452EE33E50D6E1D733DC3" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "74EB825D0B1CA8717BF4EEFF";
+		};
+		"D13DD48B263FF19CA53CDA7B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "SettingsSheet.swift";
+			"sourceTree" = "<group>";
+		};
+		"A76FAC9CEBF4502F75F0F6D0" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "D13DD48B263FF19CA53CDA7B";
+		};
 		"CA6BA3835BA9E473C40DB399" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -133,12 +163,15 @@
 			"buildActionMask" = "2147483647";
 			"files" = (
 				"2BF6E4498BB823BA69B24003",
+				"E18C887015D9B9975FA8B1C6",
 				"26B5F2639EB19E4CF4F74093",
 				"D952DBF32E62B27B7FD1E514",
 				"85D71E0A95373569E0AD77BC",
 				"3A22ADAB21B4E998DC8BEF28",
 				"354D1E9BFB8C0E926CE853D9",
 				"8CBD68D604452A57AD09EE34",
+				"2FA452EE33E50D6E1D733DC3",
+				"A76FAC9CEBF4502F75F0F6D0",
 				"8D7915140C67C679E1255FB1",
 				"98D26CAE4FB855B587E4AD79",
 			);
@@ -172,12 +205,15 @@
 			"isa" = "PBXGroup";
 			"children" = (
 				"AECCDA4A0709B86BE8807B31",
+				"3753B70ACAC0A27065478BFA",
 				"1E3E8C4588AB61BCFBE35AC5",
 				"510AEF0BF8DEDE084C265E45",
 				"D67C513ECB2FAAEB4BF4D039",
 				"8399F2C293577444745DDCB3",
 				"A8C65D5F973FC3580CE0157D",
 				"003B64BB949B97E62CA75605",
+				"74EB825D0B1CA8717BF4EEFF",
+				"D13DD48B263FF19CA53CDA7B",
 				"CA6BA3835BA9E473C40DB399",
 				"F1FBCADBCDC13EF46AF100FC",
 				"795A02A63DC9C1E86758E98F",
@@ -239,10 +275,12 @@
 				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.word-games";
 				"INFOPLIST_KEY_ITSAppUsesNonExemptEncryption" = "NO";
 				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_FILE" = "App/Info.plist";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "NO";
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents" = "YES";
 				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait";
 				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES" = "RetroDark RetroLight SlicedDark SlicedLight";
 				"ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS" = "YES";
 				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "Accent";
 				"CODE_SIGN_ENTITLEMENTS" = "App/Abcdash.entitlements";
@@ -291,10 +329,12 @@
 				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.word-games";
 				"INFOPLIST_KEY_ITSAppUsesNonExemptEncryption" = "NO";
 				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_FILE" = "App/Info.plist";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "NO";
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents" = "YES";
 				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait";
 				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES" = "RetroDark RetroLight SlicedDark SlicedLight";
 				"ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS" = "YES";
 				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "Accent";
 				"CODE_SIGN_ENTITLEMENTS" = "App/Abcdash.entitlements";

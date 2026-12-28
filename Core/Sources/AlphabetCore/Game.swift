@@ -38,14 +38,16 @@ public final class Game {
         self.onSaved = onSaved
     }
 
-    public var mode: Mode {
-        get { run.mode }
-        set {
-            guard newValue != run.mode else { return }
-            best = store.best(for: newValue)
-            restart(in: newValue)
-        }
+    public var mode: Mode { run.mode }
+
+    /// Opens a mode from the menu, always with a fresh run.
+    public func start(in mode: Mode) {
+        best = store.best(for: mode)
+        restart(in: mode)
     }
+
+    /// The saved best of any mode, for the menu.
+    public func best(in mode: Mode) -> Int? { store.best(for: mode) }
 
     /// Handles one keyboard event. After a finished run, typing A goes straight into the next one.
     public func type(_ text: String, at now: ContinuousClock.Instant, externalKeyboard: Bool) {

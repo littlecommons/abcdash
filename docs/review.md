@@ -2,7 +2,7 @@
 
 ## Start here
 - **State:** built and committed locally on `main`. Nothing is pushed, uploaded or registered with Apple.
-- **Checks:** 49 logic tests pass. The iPhone Release build succeeds without signing.
+- **Checks:** 50 logic tests pass. The iPhone Release build succeeds without signing.
 - **Run it:** open `Abcdash.xcodeproj`, choose your iPhone, press Run.
 - **What to try, in order:**
   1. Type the alphabet in both modes. Check that the clock feels right and the keyboard is up from the start.
@@ -66,6 +66,20 @@ in the top 100 ([Apple](https://developer.apple.com/help/app-store-connect/confi
 limits could reject steady honest players and miss machines rounded to the screen refresh; the key
 lookup accepted a key planted through a backup. All fixed; the first two have tests.
 
-## Open: iPhone Duo
-Drawn at both Duo sizes with estimated keyboard heights, the last letters and Start over fall behind the
-keyboard. Not fixed yet, waiting for the owner.
+## Menu, icons and iPhone Duo (2026-12-28)
+| Decision | Why |
+| --- | --- |
+| The mode is chosen in the menu only | Owner's request. The leaderboard keeps its own switch |
+| Going back to the menu cancels a run | The clock can't pause, and a run left open isn't a fair time |
+| "Retro light" uses the dark icon's layer colours | The owner disliked green, orange and yellow together |
+| Light and dark apply to the whole window | So the keyboard and sheets match |
+
+**Review fixes:** two windows on an open iPhone Duo would have shared one run, so the app allows one
+window; the menu jumped as the keyboard left, which could make a quick tap open the wrong mode; the play
+symbol outgrew its circle at the largest text size.
+
+**Tried on an iPhone Duo simulator (iOS 27.2):** closed and open both fit above the real keyboard.
+Opening the phone in the middle of a run kept the letters, the clock and the keyboard. A run typed on the
+screen keyboard counted, and the menu showed the new best.
+
+**Not proven:** a real Duo, Split View, VoiceOver, live Game Center and typing speed on a real phone.

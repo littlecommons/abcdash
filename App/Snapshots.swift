@@ -14,10 +14,15 @@ enum Snapshots {
     }
 
     private static let suite = "snapshots.\(ProcessInfo.processInfo.processIdentifier)"
+    /// Its own, because the menu reads its times after the game states have cleared theirs.
+    private static let menuSuite = suite + ".menu"
     private static let phones: [(name: String, size: CGSize, top: CGFloat, keyboard: CGFloat)] = [
         ("small", CGSize(width: 375, height: 667), 20, 260),
         ("regular", CGSize(width: 393, height: 852), 59, 336),
         ("large", CGSize(width: 440, height: 956), 62, 346),
+        // iPhone Duo. Its keyboard heights are guesses.
+        ("duo-closed", CGSize(width: 466, height: 678), 50, 300),
+        ("duo-open", CGSize(width: 951, height: 669), 30, 320),
     ]
 
     static func saveIfAsked() async {
@@ -33,7 +38,7 @@ enum Snapshots {
                         window.overrideUserInterfaceStyle = style
                         let host = UIHostingController(rootView: view.dynamicTypeSize(text))
                         host.safeAreaRegions = .container
-                        let bottom = state.hasPrefix("board") ? 34 : phone.keyboard
+                        let bottom = state.hasPrefix("board") || state.hasPrefix("menu") ? 34 : phone.keyboard
                         host.additionalSafeAreaInsets = UIEdgeInsets(top: phone.top, left: 0, bottom: bottom, right: 0)
                         window.rootViewController = host
                         window.isHidden = false
@@ -49,11 +54,14 @@ enum Snapshots {
             }
         }
         UserDefaults.standard.removePersistentDomain(forName: suite)
+        UserDefaults.standard.removePersistentDomain(forName: menuSuite)
         exit(0)
     }
 
     private static func states() -> [(String, AnyView)] {
         [
+            ("menu", menu()),
+            ("menu-settings", AnyView(SettingsSheet(appearance: .constant(.system)))),
             ("1-ready", screen(.noSpaces, runs: [])),
             ("2-running", screen(.noSpaces, runs: [0.2], partial: 11, wrong: 2)),
             ("3-space", screen(.spaces, runs: [], partial: 9)),
@@ -74,6 +82,18 @@ enum Snapshots {
             .frame(maxWidth: .infinity, maxHeight: .infinity).background(.canvas))
     }
 
+    private static func menu() -> AnyView {
+        let key = SymmetricKey(size: .bits256)
+        let defaults = UserDefaults(suiteName: menuSuite)!
+        defaults.removePersistentDomain(forName: menuSuite)
+        let store = ScoreStore(defaults: defaults, signingKey: { key })
+        store.save(487, for: .noSpaces)
+        return AnyView(MainMenu(
+            game: Game(mode: .noSpaces, store: store) {}, sync: LeaderboardSync(store: store, sender: NoConnection()),
+            gameCenter: GameCenter(), appearance: .constant(.system)
+        ) { _ in })
+    }
+
     private static func screen(_ mode: Mode, runs: [Double], partial: Int = 0, wrong: Int = 0) -> AnyView {
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
@@ -92,7 +112,7 @@ enum Snapshots {
         for key in mode.keys.prefix(partial) { game.type(String(key), at: now, externalKeyboard: false) }
         for _ in 0..<wrong { game.type("?", at: now, externalKeyboard: false) }
         let sync = LeaderboardSync(store: store, sender: NoConnection())
-        return AnyView(GameScreen(game: game, sync: sync, gameCenter: GameCenter()))
+        return AnyView(GameScreen(game: game, sync: sync, gameCenter: GameCenter()) {})
     }
 }
 #endif

@@ -74,10 +74,13 @@ for name in ("Debug", "Release"):
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.word-games",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
-        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
+        # One window only: two side by side on an iPhone Duo would share the same run. Xcode's generated
+        # manifest always allows several, so this part comes from a file.
+        "INFOPLIST_FILE": "App/Info.plist", "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "NO",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait",
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES": "RetroDark RetroLight SlicedDark SlicedLight",
         "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "YES",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "Accent",
         "CODE_SIGN_ENTITLEMENTS": "App/Abcdash.entitlements", "DEVELOPMENT_TEAM": "U2WQ5695SA",

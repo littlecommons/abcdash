@@ -5,13 +5,12 @@ import SwiftUI
 @main
 struct AbcdashApp: App {
     @UIApplicationDelegateAdaptor private var delegate: AppDelegate
-    @AppStorage("mode") private var savedMode = Mode.noSpaces
     @Environment(\.scenePhase) private var scenePhase
     @State private var services = Services()
 
     var body: some Scene {
         WindowGroup {
-            GameScreen(game: services.game, sync: services.sync, gameCenter: services.gameCenter)
+            RootView(game: services.game, sync: services.sync, gameCenter: services.gameCenter)
                 #if DEBUG
                 .task { await Snapshots.saveIfAsked() }
                 #endif
@@ -21,7 +20,6 @@ struct AbcdashApp: App {
                         services.sync.isOnline = path.status == .satisfied
                     }
                 }
-                .onChange(of: services.game.mode) { savedMode = services.game.mode }
                 .onChange(of: scenePhase) {
                     switch scenePhase {
                     case .background: services.game.leftApp()
@@ -43,9 +41,8 @@ final class Services {
     init() {
         let store = ScoreStore(signingKey: DeviceKey.load)
         let sync = LeaderboardSync(store: store, sender: gameCenter)
-        let mode = UserDefaults.standard.string(forKey: "mode").flatMap(Mode.init) ?? .noSpaces
         self.sync = sync
-        game = Game(mode: mode, store: store) { sync.sendWaiting() }
+        game = Game(mode: .noSpaces, store: store) { sync.sendWaiting() }
     }
 }
 

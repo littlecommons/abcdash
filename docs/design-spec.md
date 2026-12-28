@@ -9,8 +9,10 @@ after every letter and without spaces. Make sure it works offline but also make 
 global leaderboard."
 
 ## 2. Intent
-Open the app and the keyboard is already up. Type A and the clock starts, type Z
-and it stops. There is no menu in front of the game.
+The main menu shows both modes with their best times (owner's request, 2026-12-28; before that the
+app opened straight into the game). Tap one and the keyboard is up. Type A and the clock starts,
+type Z and it stops. A back arrow returns to the menu. There is no swipe back, because a thumb typing
+near the edge could trigger it.
 
 ## 3. Rules of a run
 | Question | Rule |
@@ -53,6 +55,8 @@ and it stops. There is no menu in front of the game.
 | Was that a record? Where was I slow? | The same line, plus the marked letters, after a run |
 | Did my score go up? | One quiet line after a run |
 | How do I compare? | The leaderboard sheet |
+| Which mode? | The main menu |
+| Which look, which app icon? | Settings, under the leaderboard in the menu |
 
 ## 6. Patterns taken from Mobbin
 | App | What we take |
@@ -65,14 +69,31 @@ and it stops. There is no menu in front of the game.
 - The alphabet is the picture: 26 letters in a 7-column grid. Untyped letters are faint,
   typed ones turn solid, and the next one sits on an orange key.
 - After a run, the three slowest letters are marked, so the grid shows where time went.
-- Rounded system font, fixed-width digits, neutral background, one accent colour.
-- Light and dark. Text follows the phone's text size (capped at the first accessibility size on the game screen, so the letters stay above the keyboard). Marks never rely on colour alone.
+- Rounded system font, fixed-width digits, one accent colour. Light mode is a pastel beige with warm brown
+  text (owner's request); dark mode is near-black. The accent is the icon's chili red, darker in light
+  mode so small text stays readable on beige.
+- Auto, Light or Dark, chosen in Settings. Auto follows the iPhone. Text follows the phone's text size (capped at the first accessibility size on the game screen, so the letters stay above the keyboard). Marks never rely on colour alone.
 - Motion: a small shake on a wrong key (off with Reduce Motion). Light haptics on a
   mistake and at the finish.
+
+### App icon
+The owner chose the retro letters with a typing cursor (light, plus a dark version iOS switches to). Four
+more can be picked in the app: Retro dark, Retro light, Sliced dark and Sliced light. Each always looks
+the same. All are drawn by `tools/make_icon.swift`, so change them there.
+
+### Screen sizes
+Only the free space decides the layout, never the kind of iPhone.
+| Layout | Used when |
+| --- | --- |
+| Regular | Everything fits above the keyboard |
+| Compact: the best time beside a smaller timer, shorter letter rows | It doesn't, such as on the smallest iPhones or a closed iPhone Duo |
+| Wide: timer and buttons left, letters right, the gap over the fold | At least 700 points wide, such as an open iPhone Duo |
 
 ## 8. States
 | State | What shows |
 | --- | --- |
+| Menu | Both modes with their best times, Leaderboard, Settings |
+| Settings | Auto/Light/Dark and the five app icons |
 | Ready | "Type A to start" and the best time, if there is one |
 | Running | Timer, Start over, and mistakes once there are any |
 | Finished | Final time, new best or the gap to it, slowest letters, sending status, Go again |

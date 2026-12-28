@@ -1,0 +1,141 @@
+import AlphabetCore
+import SwiftUI
+
+/// Switches between the menu and the game. There is no swipe to go back, because a thumb typing near
+/// the edge of the screen could trigger it in the middle of a run.
+struct RootView: View {
+    let game: Game
+    let sync: LeaderboardSync
+    let gameCenter: GameCenter
+
+    @AppStorage("appearance") private var appearance = Appearance.system
+    @State private var isPlaying = false
+
+    var body: some View {
+        ZStack {
+            if isPlaying {
+                GameScreen(game: game, sync: sync, gameCenter: gameCenter) {
+                    game.restart()
+                    withAnimation(.snappy) { isPlaying = false }
+                }
+                .transition(.opacity)
+            } else {
+                MainMenu(game: game, sync: sync, gameCenter: gameCenter, appearance: $appearance) { mode in
+                    game.start(in: mode)
+                    withAnimation(.snappy) { isPlaying = true }
+                }
+                .transition(.opacity)
+            }
+        }
+        .background(.canvas)
+        .appearance(appearance)
+    }
+}
+
+struct MainMenu: View {
+    let game: Game
+    let sync: LeaderboardSync
+    let gameCenter: GameCenter
+    @Binding var appearance: Appearance
+    let play: (Mode) -> Void
+
+    @State private var showsLeaderboard = false
+    @State private var showsSettings = false
+
+    var body: some View {
+        ViewThatFits(in: .vertical) {
+            content
+            ScrollView { content }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.canvas)
+        // Coming back from a game, the keyboard is still leaving. Without this the menu would jump.
+        .ignoresSafeArea(.keyboard)
+        .sheet(isPresented: $showsLeaderboard) {
+            LeaderboardSheet(mode: game.mode, sync: sync, gameCenter: gameCenter)
+        }
+        .sheet(isPresented: $showsSettings) { SettingsSheet(appearance: $appearance) }
+    }
+
+    private var content: some View {
+        VStack(spacing: 12) {
+            VStack(spacing: 4) {
+                Text(verbatim: "abcdash")
+                    .font(.system(.largeTitle, design: .rounded, weight: .heavy))
+                    .accessibilityAddTraits(.isHeader)
+                Text("Type the alphabet as fast as you can")
+                    .font(.subheadline)
+                    .foregroundStyle(.quiet)
+                    .multilineTextAlignment(.center)
+            }
+            .padding(.bottom, 20)
+
+            ForEach(Mode.allCases, id: \.self) { mode in
+                ModeCard(mode: mode, best: game.best(in: mode)) { play(mode) }
+            }
+
+            VStack(spacing: 0) {
+                link("Leaderboard", "trophy") { showsLeaderboard = true }
+                link("Settings", "gearshape") { showsSettings = true }
+            }
+        }
+        .foregroundStyle(.ink)
+        .padding(20)
+        .frame(maxWidth: 480)
+        .frame(maxWidth: .infinity)
+    }
+
+    private func link(_ name: LocalizedStringKey, _ image: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(name, systemImage: image)
+                .font(.headline)
+                .frame(maxWidth: .infinity, minHeight: 52)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+private struct ModeCard: View {
+    let mode: Mode
+    let best: Int?
+    let play: () -> Void
+
+    var body: some View {
+        Button(action: play) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(mode.name).font(.title2.bold())
+                    Text(verbatim: mode == .spaces ? "a b c d e" : "abcde")
+                        .font(.system(.title3, design: .rounded, weight: .semibold))
+                        .foregroundStyle(.accent)
+                        .accessibilityHidden(true)
+                    (best.map { Text("Best \(secondsText($0))") } ?? Text("No best time yet"))
+                        .font(.subheadline)
+                        .foregroundStyle(.quiet)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "play.fill")
+                    .font(.system(size: 20)) // fixed, like its circle
+                    .foregroundStyle(.onAccent)
+                    .frame(width: 52, height: 52)
+                    .background(.accent, in: .circle)
+                    .accessibilityHidden(true)
+            }
+            .padding(20)
+            .background(Color.ink.opacity(0.06), in: .rect(cornerRadius: 24))
+            .contentShape(.rect(cornerRadius: 24))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Starts a game")
+    }
+}
+
+extension Mode {
+    var name: LocalizedStringKey {
+        switch self {
+        case .noSpaces: "No spaces"
+        case .spaces: "Spaces"
+        }
+    }
+}

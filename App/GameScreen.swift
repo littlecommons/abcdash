@@ -5,23 +5,23 @@ struct GameScreen: View {
     let game: Game
     let sync: LeaderboardSync
     let gameCenter: GameCenter
+    let goToMenu: () -> Void
 
     @Environment(\.scenePhase) private var scenePhase
     @State private var showsLeaderboard = false
     @State private var focusRequest = 0
 
     var body: some View {
-        ViewThatFits(in: .vertical) {
-            GameLayout(game: game, sync: sync, showsLeaderboard: $showsLeaderboard)
-            // Only for the largest text sizes, where everything can't fit above the keyboard.
-            ScrollView {
-                GameLayout(game: game, sync: sync, showsLeaderboard: $showsLeaderboard)
-            }
-            .scrollDismissesKeyboard(.never)
+        // Only the space that is really there decides, never the kind of iPhone. That way it also
+        // works when the screen changes size, such as when a folding iPhone opens.
+        ViewThatFits(in: .horizontal) {
+            layout(.wide, orElse: .wide)
+                .frame(minWidth: 700, idealWidth: 700, maxWidth: 900)
+            layout(.regular, orElse: .compact)
+                .frame(maxWidth: 560)
         }
         // Text grows a lot, but stops before it would push the letters behind the keyboard.
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        .frame(maxWidth: 560)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
             KeyCatcher(
@@ -48,71 +48,165 @@ struct GameScreen: View {
             AccessibilityNotification.Announcement("Finished in \(secondsText(finish.result.hundredths)) seconds").post()
         }
     }
-}
 
-private struct GameLayout: View {
-    let game: Game
-    let sync: LeaderboardSync
-    @Binding var showsLeaderboard: Bool
+    private func layout(_ first: GameLayout.Arrangement, orElse second: GameLayout.Arrangement) -> some View {
+        ViewThatFits(in: .vertical) {
+            arranged(first)
+            arranged(second)
+            // Only for the largest text sizes, where everything can't fit above the keyboard.
+            ScrollView { arranged(second) }
+                .scrollDismissesKeyboard(.never)
+        }
+    }
 
-    var body: some View {
-        VStack(spacing: 0) {
-            TopBar(game: game) {
+    private func arranged(_ arrangement: GameLayout.Arrangement) -> some View {
+        GameLayout(
+            arrangement: arrangement, game: game, sync: sync,
+            openLeaderboard: {
                 if game.run.isRunning { game.restart() }
                 showsLeaderboard = true
+            },
+            goToMenu: goToMenu
+        )
+    }
+}
+
+/// The same parts, arranged for the room above the keyboard.
+private struct GameLayout: View {
+    enum Arrangement { case regular, compact, wide }
+
+    let arrangement: Arrangement
+    let game: Game
+    let sync: LeaderboardSync
+    let openLeaderboard: () -> Void
+    let goToMenu: () -> Void
+
+    var body: some View {
+        switch arrangement {
+        case .regular:
+            VStack(spacing: 0) {
+                topBar
+                Spacer(minLength: 4)
+                timer(size: 68)
+                score(.center)
+                Spacer(minLength: 8)
+                letters
+                Spacer(minLength: 8)
+                bottomLine
             }
-            Spacer(minLength: 4)
-            RunTimer(
-                startedAt: game.run.isRunning ? game.run.startedAt : nil,
-                finalTime: game.finish?.result.hundredths ?? 0
-            )
-            ScoreLine(best: game.best, finish: game.finish, status: sync.status(for: game.mode))
-            Spacer(minLength: 8)
-            LetterGrid(
-                typed: game.run.lettersTyped,
-                waitsForSpace: game.run.nextKey == " ",
-                slowest: game.finish?.result.slowestLetters ?? []
-            )
-            .modifier(Shake(trigger: game.totalMistakes))
-            Spacer(minLength: 8)
-            BottomLine(
-                mode: game.mode,
-                isRunning: game.run.isRunning,
-                mistakes: game.run.mistakes,
-                slowest: game.finish?.result.slowestLetters,
-                restart: game.restart,
-                startOver: { game.startOver(at: .now) }
-            )
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
+        case .compact:
+            VStack(spacing: 0) {
+                topBar
+                // Two equal halves, so nothing moves when the time gets longer.
+                HStack(spacing: 16) {
+                    timer(size: 44).frame(maxWidth: .infinity, alignment: .trailing)
+                    score(.leading).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .frame(minHeight: 52)
+                Spacer(minLength: 0)
+                letters
+                Spacer(minLength: 0)
+                bottomLine
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 4)
+        case .wide:
+            // Two equal halves put the gap in the middle, where a folding iPhone folds.
+            HStack(spacing: 48) {
+                VStack(spacing: 0) {
+                    topBar
+                    Spacer(minLength: 4)
+                    timer(size: 68)
+                    score(.center)
+                    Spacer(minLength: 4)
+                    bottomLine
+                }
+                .frame(maxWidth: .infinity)
+                letters.frame(maxWidth: .infinity)
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 8)
+            .frame(maxHeight: 420)
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 8)
+    }
+
+    private var topBar: some View {
+        TopBar(mode: game.mode, goToMenu: goToMenu, openLeaderboard: openLeaderboard)
+    }
+
+    private func timer(size: CGFloat) -> some View {
+        RunTimer(
+            startedAt: game.run.isRunning ? game.run.startedAt : nil,
+            finalTime: game.finish?.result.hundredths ?? 0,
+            size: size
+        )
+    }
+
+    private func score(_ alignment: HorizontalAlignment) -> some View {
+        ScoreLine(best: game.best, finish: game.finish, status: sync.status(for: game.mode), alignment: alignment)
+    }
+
+    private var letters: some View {
+        LetterGrid(
+            typed: game.run.lettersTyped,
+            waitsForSpace: game.run.nextKey == " ",
+            slowest: game.finish?.result.slowestLetters ?? [],
+            isCompact: arrangement == .compact
+        )
+        .modifier(Shake(trigger: game.totalMistakes))
+    }
+
+    private var bottomLine: some View {
+        BottomLine(
+            mode: game.mode,
+            isRunning: game.run.isRunning,
+            mistakes: game.run.mistakes,
+            slowest: game.finish?.result.slowestLetters,
+            restart: game.restart,
+            startOver: { game.startOver(at: .now) }
+        )
     }
 }
 
 private struct TopBar: View {
-    @Bindable var game: Game
+    let mode: Mode
+    let goToMenu: () -> Void
     let openLeaderboard: () -> Void
 
     var body: some View {
-        HStack(spacing: 16) {
-            ModePicker(mode: $game.mode)
-            Button("Leaderboard", systemImage: "trophy", action: openLeaderboard)
+        HStack(spacing: 8) {
+            icon("Menu", "chevron.backward", goToMenu)
+            Text(mode.name)
+                .font(.headline)
+                .lineLimit(1)
+                .frame(maxWidth: .infinity)
+                .accessibilityAddTraits(.isHeader)
+            icon("Leaderboard", "trophy", openLeaderboard)
+        }
+        .foregroundStyle(.ink)
+    }
+
+    private func icon(_ name: LocalizedStringKey, _ image: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(name, systemImage: image)
                 .labelStyle(.iconOnly)
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(.ink)
                 .frame(width: 44, height: 44)
                 .contentShape(.rect)
         }
+        .buttonStyle(.plain)
     }
 }
 
+/// Used in the leaderboard. A game's mode is chosen in the main menu.
 struct ModePicker: View {
     @Binding var mode: Mode
 
     var body: some View {
         Picker("Mode", selection: $mode) {
-            Text("No spaces").tag(Mode.noSpaces)
-            Text("Spaces").tag(Mode.spaces)
+            ForEach(Mode.allCases, id: \.self) { Text($0.name).tag($0) }
         }
         .pickerStyle(.segmented)
     }
@@ -123,13 +217,21 @@ private struct RunTimer: View {
     let startedAt: ContinuousClock.Instant?
     let finalTime: Int
 
-    @ScaledMetric(relativeTo: .largeTitle) private var size = 68
+    @ScaledMetric private var size: CGFloat
+    private let largestSize: CGFloat
+
+    init(startedAt: ContinuousClock.Instant?, finalTime: Int, size: CGFloat) {
+        self.startedAt = startedAt
+        self.finalTime = finalTime
+        _size = ScaledMetric(wrappedValue: size, relativeTo: .largeTitle)
+        largestSize = size + 6
+    }
 
     var body: some View {
         TimelineView(.animation(paused: startedAt == nil)) { _ in
             let time = startedAt.map { (ContinuousClock.now - $0).wholeHundredths } ?? finalTime
             Text(secondsText(time))
-                .font(.system(size: min(size, 74), weight: .bold, design: .rounded))
+                .font(.system(size: min(size, largestSize), weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
@@ -146,9 +248,10 @@ private struct ScoreLine: View {
     let best: Int?
     let finish: Game.Finish?
     let status: LeaderboardSync.Status
+    let alignment: HorizontalAlignment
 
     var body: some View {
-        VStack(spacing: 2) {
+        VStack(alignment: alignment, spacing: 2) {
             headline
                 .font(.headline)
                 .foregroundStyle(finish?.isNewBest == true ? .accent : .ink)
@@ -157,7 +260,7 @@ private struct ScoreLine: View {
                 .font(.footnote)
                 .foregroundStyle(.quiet)
         }
-        .multilineTextAlignment(.center)
+        .multilineTextAlignment(alignment == .leading ? .leading : .center)
         .fixedSize(horizontal: false, vertical: true)
     }
 

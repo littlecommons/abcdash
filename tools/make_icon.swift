@@ -1,42 +1,154 @@
-// Draws the app icon and the leaderboard images. Run from the repo root: swift tools/make_icon.swift
+// Draws the app icons, their previews in the app and the leaderboard images.
+// Run from the repo root: swift tools/make_icon.swift
 import AppKit
+import SwiftUI
 
-func color(_ hex: Int) -> NSColor {
-    NSColor(srgbRed: CGFloat(hex >> 16 & 255) / 255, green: CGFloat(hex >> 8 & 255) / 255, blue: CGFloat(hex & 255) / 255, alpha: 1)
+let espresso = 0x241712, cream = 0xF6E7CF, chili = 0xE8481F, ochre = 0xE6A23A, rust = 0xA63A1C
+/// Behind the letters, from front to back.
+let layers = [rust, chili, ochre]
+
+extension Color {
+    init(_ hex: Int) {
+        self.init(.sRGB, red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255)
+    }
 }
 
-func draw(_ text: String, background: Int, key: Int, keySide: Int, ink: Int, to path: String) throws {
-    let context = CGContext(
-        data: nil, width: 1024, height: 1024, bitsPerComponent: 8, bytesPerRow: 0,
-        space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
-    )!
-    NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
-    color(background).setFill()
-    NSRect(x: 0, y: 0, width: 1024, height: 1024).fill()
-    color(keySide).setFill()
-    NSBezierPath(roundedRect: NSRect(x: 182, y: 158, width: 660, height: 660), xRadius: 150, yRadius: 150).fill()
-    color(key).setFill()
-    NSBezierPath(roundedRect: NSRect(x: 182, y: 206, width: 660, height: 660), xRadius: 150, yRadius: 150).fill()
+struct Word: View {
+    var text = "abc"
+    let size: CGFloat
+    let color: Int
 
-    var size: CGFloat = 400
-    var string = NSAttributedString()
-    repeat {
-        let base = NSFont.systemFont(ofSize: size, weight: .heavy)
-        let font = NSFont(descriptor: base.fontDescriptor.withDesign(.rounded)!, size: size)!
-        string = NSAttributedString(string: text, attributes: [.font: font, .foregroundColor: color(ink), .kern: -size * 0.02])
-        size -= 10
-    } while string.size().width > 540
-    // Centre the drawn letters, not the font's line box.
-    let line = CTLineCreateWithAttributedString(string)
-    let box = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
-    context.textPosition = CGPoint(x: 512 - box.midX, y: 536 - box.midY)
-    CTLineDraw(line, context)
-    let image = NSBitmapImageRep(cgImage: context.makeImage()!)
-    try image.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
+    var body: some View {
+        Text(text)
+            .font(.system(size: size, weight: .black).width(.condensed))
+            .kerning(-10)
+            .foregroundStyle(Color(color))
+            .fixedSize()
+            .frame(width: 1024, height: 1024)
+            .transformEffect(.init(a: 1, b: 0, c: -0.2, d: 1, tx: 0.2 * 512, ty: 0)) // leans right
+    }
 }
 
-let icons = "App/Assets.xcassets/AppIcon.appiconset"
-try draw("az", background: 0xE2470F, key: 0xFFFFFF, keySide: 0xF6C3AE, ink: 0x14171C, to: "\(icons)/AppIcon.png")
-try draw("az", background: 0x14171C, key: 0xFF7A45, keySide: 0xB34A20, ink: 0x1A0B04, to: "\(icons)/AppIcon-dark.png")
-try draw("abc", background: 0xE2470F, key: 0xFFFFFF, keySide: 0xF6C3AE, ink: 0x14171C, to: "AppStore/leaderboard-no-spaces.png")
-try draw("a b c", background: 0x14171C, key: 0xFFFFFF, keySide: 0xC9CCD3, ink: 0x14171C, to: "AppStore/leaderboard-spaces.png")
+struct Slab: Shape {
+    func path(in rect: CGRect) -> Path {
+        let lean = rect.height * 0.2
+        var path = Path()
+        path.addLines([
+            CGPoint(x: rect.minX + lean, y: rect.minY), CGPoint(x: rect.maxX + lean, y: rect.minY),
+            CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY),
+        ])
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// Repeats a drawing behind itself, further left and down each time.
+struct Trail<Mark: View>: View {
+    let step: CGFloat
+    let mark: (_ color: Int?) -> Mark
+
+    var body: some View {
+        ZStack {
+            ForEach(Array(layers.enumerated().reversed()), id: \.offset) { index, color in
+                let distance = step * CGFloat(index + 1)
+                mark(color).offset(x: -distance, y: distance * 0.55)
+            }
+            mark(nil)
+        }
+    }
+}
+
+/// The main icon. The dash is a typing cursor.
+struct Cursor: View {
+    let back, ink: Int
+
+    var body: some View {
+        ZStack {
+            Color(back)
+            Trail(step: 32) { color in
+                ZStack {
+                    Word(size: 410, color: color ?? ink).offset(x: -44, y: -34)
+                    Slab().fill(Color(color ?? ink)).frame(width: 150, height: 74).offset(x: 312, y: 75)
+                }
+            }
+        }
+    }
+}
+
+struct Retro: View {
+    let back, ink: Int
+    var text = "abc"
+    var size: CGFloat = 540
+
+    var body: some View {
+        ZStack {
+            Color(back)
+            Trail(step: 44) { Word(text: text, size: size, color: $0 ?? ink).offset(x: 62, y: -70) }
+            Slab().fill(Color(chili)).frame(width: 560, height: 72).offset(x: 20, y: 318)
+        }
+    }
+}
+
+struct Sliced: View {
+    let back, ink, dash: Int
+
+    var body: some View {
+        ZStack {
+            Color(back)
+            slice(from: 0, to: 452, shift: 0)
+            slice(from: 466, to: 566, shift: -44)
+            slice(from: 580, to: 1024, shift: 14)
+            Slab().fill(Color(dash)).frame(width: 690, height: 84).offset(x: -10, y: 285)
+        }
+    }
+
+    private func slice(from top: CGFloat, to bottom: CGFloat, shift: CGFloat) -> some View {
+        Word(size: 610, color: ink).offset(y: -50)
+            .mask(alignment: .top) { Rectangle().frame(width: 1024, height: bottom - top).offset(y: top) }
+            .offset(x: shift)
+    }
+}
+
+@MainActor func save(_ view: some View, side: CGFloat = 1024, to path: String) throws {
+    let renderer = ImageRenderer(content: view.frame(width: 1024, height: 1024).clipped().scaleEffect(side / 1024).frame(width: side, height: side))
+    renderer.scale = 1
+    // The App Store doesn't accept icons with transparency.
+    renderer.isOpaque = true
+    let png = NSBitmapImageRep(cgImage: renderer.cgImage!).representation(using: .png, properties: [:])!
+    try png.write(to: URL(fileURLWithPath: path))
+}
+
+func writeContents(_ images: [[String: Any]], to folder: String) throws {
+    let contents: [String: Any] = ["images": images, "info": ["author": "xcode", "version": 1]]
+    let json = try JSONSerialization.data(withJSONObject: contents, options: [.prettyPrinted, .sortedKeys])
+    try json.write(to: URL(fileURLWithPath: "\(folder)/Contents.json"))
+}
+
+/// One app icon and the small picture of it for the icon picker. Without a dark version, the same
+/// drawing is used in dark mode, so iOS doesn't recolour it.
+@MainActor func saveIcon(_ name: String, _ light: some View, dark: (some View)? = Never?.none) throws {
+    let assets = "App/Assets.xcassets", darkMode = [["appearance": "luminosity", "value": "dark"]]
+    for (folder, side) in [("\(name).appiconset", 1024.0), ("\(name)Preview.imageset", 240.0)] {
+        let path = "\(assets)/\(folder)", isIcon = side == 1024
+        try FileManager.default.createDirectory(atPath: path, withIntermediateDirectories: true)
+        try save(light, side: side, to: "\(path)/\(name).png")
+        if let dark { try save(dark, side: side, to: "\(path)/\(name)-dark.png") }
+        let kind: [String: Any] = isIcon ? ["idiom": "universal", "platform": "ios", "size": "1024x1024"] : ["idiom": "universal", "scale": "3x"]
+        var images = [kind.merging(["filename": "\(name).png"]) { $1 }]
+        if isIcon || dark != nil {
+            let file = dark == nil ? "\(name).png" : "\(name)-dark.png"
+            images.append(kind.merging(["filename": file, "appearances": darkMode]) { $1 })
+        }
+        try writeContents(images, to: path)
+    }
+}
+
+try MainActor.assumeIsolated {
+    try saveIcon("AppIcon", Cursor(back: cream, ink: espresso), dark: Cursor(back: espresso, ink: cream))
+    try saveIcon("RetroDark", Retro(back: espresso, ink: cream))
+    try saveIcon("RetroLight", Retro(back: cream, ink: espresso))
+    try saveIcon("SlicedDark", Sliced(back: espresso, ink: cream, dash: chili))
+    try saveIcon("SlicedLight", Sliced(back: cream, ink: rust, dash: espresso))
+    try save(Retro(back: cream, ink: espresso), to: "AppStore/leaderboard-no-spaces.png")
+    try save(Retro(back: espresso, ink: cream, text: "a  b  c", size: 390), to: "AppStore/leaderboard-spaces.png")
+}

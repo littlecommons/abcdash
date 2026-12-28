@@ -6,15 +6,17 @@ struct LetterGrid: View {
     let typed: Int
     let waitsForSpace: Bool
     let slowest: [Character]
+    /// Shorter rows, for screens with little room above the keyboard.
+    var isCompact = false
 
     private static let rows = stride(from: 0, to: 26, by: 7).map { Array($0..<min($0 + 7, 26)) }
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: isCompact ? 2 : 4) {
             ForEach(Self.rows, id: \.first) { row in
                 HStack(spacing: 4) {
                     ForEach(row, id: \.self) { index in
-                        LetterKey(letter: Mode.letters[index], state: state(of: index))
+                        LetterKey(letter: Mode.letters[index], state: state(of: index), isCompact: isCompact)
                     }
                 }
             }
@@ -46,13 +48,14 @@ private struct LetterKey: View {
 
     let letter: Character
     let state: State
+    let isCompact: Bool
 
     var body: some View {
         Text(String(letter))
-            .font(.system(size: 30, weight: state == .upcoming ? .medium : .bold, design: .rounded))
+            .font(.system(size: isCompact ? 25 : 30, weight: state == .upcoming ? .medium : .bold, design: .rounded))
             .foregroundStyle(color)
             .frame(width: 44)
-            .frame(minHeight: 38, idealHeight: 38, maxHeight: 54)
+            .frame(minHeight: isCompact ? 30 : 38, idealHeight: isCompact ? 30 : 38, maxHeight: isCompact ? 38 : 54)
             .background {
                 if state == .next {
                     RoundedRectangle(cornerRadius: 12).fill(.accent)
