@@ -36,3 +36,9 @@ xcodebuild -project Abcdash.xcodeproj -scheme Abcdash -destination 'generic/plat
 - The leaderboard IDs don't contain the name, so they can stay as they are.
 
 There are no third-party dependencies, accounts, ads or analytics.
+
+## License
+The code is under the [MIT license](LICENSE). You can use, change and share it, including in paid apps.
+
+The name "abcdash", the app icons and the leaderboard images are not included, and neither are the icon
+designs drawn by `tools/make_icon.swift`. If you publish your own version, give it another name and icon.
