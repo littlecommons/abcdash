@@ -14,6 +14,11 @@ app opened straight into the game). Tap one and the keyboard is up. Type A and t
 type Z and it stops. A back arrow returns to the menu. There is no swipe back, because a thumb typing
 near the edge could trigger it.
 
+A cold launch opens with the little commons intro, about two seconds, the same in all little commons apps
+(owner's request, 2026-12-28). A tap skips it, and it doesn't play when coming back to the app. Game Center
+and the keyboard wait until it has gone. `App/LittleCommonsIntro.swift` is a shared file, so don't change it
+only here.
+
 ## 3. Rules of a run
 | Question | Rule |
 | --- | --- |
@@ -92,9 +97,9 @@ near the edge could trigger it.
   mistake and at the finish.
 
 ### App icon
-The owner chose the retro letters with a typing cursor (light, plus a dark version iOS switches to). Four
-more can be picked in the app: retro dark, retro light, sliced dark and sliced light. Each always looks
-the same. All are drawn by `tools/make_icon.swift`, so change them there.
+The owner chose the retro letters with a typing cursor, in light. Five more can be picked in the app:
+cursor dark, retro dark, retro light, sliced dark and sliced light. None changes with light or dark mode
+(owner's request, 2026-12-28). All are drawn by `tools/make_icon.swift`, so change them there.
 
 ### Screen sizes
 Only the free space decides the layout, never the kind of iPhone.
@@ -107,10 +112,10 @@ Only the free space decides the layout, never the kind of iPhone.
 ## 8. States
 | State | What shows |
 | --- | --- |
-| Menu | Both modes with their best times, then leaderboard, stats and settings as a row of icons, and "by littlecommons" at the bottom (owner's requests, 2026-12-28) |
+| Menu | Both modes with their best times, then leaderboard, stats and settings as a row of icons, and the little commons bird with "by little commons" at the bottom (owner's requests, 2026-12-28) |
 | Stats | Best, average of the last 10, number of runs, letters, trend |
 | Stats with no runs / under 5 runs / 1 run | What is missing and how many runs it takes |
-| Settings | auto/light/dark, the five app icons, a contact email (abcdash@littlecommons.org) and a link to the source code |
+| Settings | auto/light/dark, the six app icons on their own screen, "also by little commons" (the other apps with their logos, built into the app and linked to their web pages, never to the App Store) with a link to the website below it, and contact (abcdash@littlecommons.org), source code and privacy policy as a row of icons at the bottom (owner's requests, 2026-12-28) |
 | Ready | "type a to start" and the best time, if there is one |
 | Running | Timer, start over, and mistakes once there are any |
 | Finished | Final time, new best or the gap to it, slowest letters, sending status, go again |

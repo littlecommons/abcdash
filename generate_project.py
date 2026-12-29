@@ -69,18 +69,18 @@ for name in ("Debug", "Release"):
         "CODE_SIGN_STYLE": "Automatic", "GENERATE_INFOPLIST_FILE": "YES",
         "SDKROOT": "iphoneos", "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
         "IPHONEOS_DEPLOYMENT_TARGET": "18.0",
-        "TARGETED_DEVICE_FAMILY": "1", "MARKETING_VERSION": "1.0", "CURRENT_PROJECT_VERSION": "1",
+        "TARGETED_DEVICE_FAMILY": "1", "MARKETING_VERSION": "1.0", "CURRENT_PROJECT_VERSION": "2",
         "INFOPLIST_KEY_CFBundleDisplayName": "abcdash",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.word-games",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
-        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         # One window only: two side by side on an iPhone Duo would share the same run. Xcode's generated
-        # manifest always allows several, so this part comes from a file.
+        # manifest always allows several, so this part comes from a file. So does the launch screen, a plain
+        # colour that matches the start of the little commons intro.
         "INFOPLIST_FILE": "App/Info.plist", "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "NO",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait",
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
-        "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES": "RetroDark RetroLight SlicedDark SlicedLight",
+        "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES": "CursorDark RetroDark RetroLight SlicedDark SlicedLight",
         "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "YES",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "Accent",
         "CODE_SIGN_ENTITLEMENTS": "App/Abcdash.entitlements", "DEVELOPMENT_TEAM": "U2WQ5695SA",

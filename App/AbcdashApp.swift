@@ -7,26 +7,32 @@ struct AbcdashApp: App {
     @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     @Environment(\.scenePhase) private var scenePhase
     @State private var services = Services()
+    @State private var introEnded = false
 
     var body: some Scene {
         WindowGroup {
-            RootView(game: services.game, history: services.history, sync: services.sync, gameCenter: services.gameCenter)
-                #if DEBUG
-                .task { await Snapshots.saveIfAsked() }
-                #endif
-                .task {
-                    services.gameCenter.start { services.sync.sendWaiting() }
-                    for await path in NWPathMonitor() {
-                        services.sync.isOnline = path.status == .satisfied
-                    }
+            RootView(
+                game: services.game, history: services.history, sync: services.sync, gameCenter: services.gameCenter,
+                introEnded: introEnded
+            )
+            .littleCommonsIntro { introEnded = true }
+            #if DEBUG
+            .task { await Snapshots.saveIfAsked() }
+            #endif
+            // Its welcome banner would cover the intro.
+            .onChange(of: introEnded) { services.gameCenter.start { services.sync.sendWaiting() } }
+            .task {
+                for await path in NWPathMonitor() {
+                    services.sync.isOnline = path.status == .satisfied
                 }
-                .onChange(of: scenePhase) {
-                    switch scenePhase {
-                    case .background: services.game.leftApp()
-                    case .active: services.sync.sendWaiting()
-                    default: break
-                    }
+            }
+            .onChange(of: scenePhase) {
+                switch scenePhase {
+                case .background: services.game.leftApp()
+                case .active: services.sync.sendWaiting()
+                default: break
                 }
+            }
         }
     }
 }

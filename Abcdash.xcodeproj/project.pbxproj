@@ -85,6 +85,16 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "003B64BB949B97E62CA75605";
 		};
+		"31EC9606016F82C2B69EA2B7" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "LittleCommonsIntro.swift";
+			"sourceTree" = "<group>";
+		};
+		"2A30EE82652BAA377D18547E" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "31EC9606016F82C2B69EA2B7";
+		};
 		"74EB825D0B1CA8717BF4EEFF" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "sourcecode.swift";
@@ -180,6 +190,7 @@
 				"3A22ADAB21B4E998DC8BEF28",
 				"354D1E9BFB8C0E926CE853D9",
 				"8CBD68D604452A57AD09EE34",
+				"2A30EE82652BAA377D18547E",
 				"2FA452EE33E50D6E1D733DC3",
 				"A76FAC9CEBF4502F75F0F6D0",
 				"8D7915140C67C679E1255FB1",
@@ -223,6 +234,7 @@
 				"8399F2C293577444745DDCB3",
 				"A8C65D5F973FC3580CE0157D",
 				"003B64BB949B97E62CA75605",
+				"31EC9606016F82C2B69EA2B7",
 				"74EB825D0B1CA8717BF4EEFF",
 				"D13DD48B263FF19CA53CDA7B",
 				"CA6BA3835BA9E473C40DB399",
@@ -282,17 +294,16 @@
 				"IPHONEOS_DEPLOYMENT_TARGET" = "18.0";
 				"TARGETED_DEVICE_FAMILY" = "1";
 				"MARKETING_VERSION" = "1.0";
-				"CURRENT_PROJECT_VERSION" = "1";
+				"CURRENT_PROJECT_VERSION" = "2";
 				"INFOPLIST_KEY_CFBundleDisplayName" = "abcdash";
 				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.word-games";
 				"INFOPLIST_KEY_ITSAppUsesNonExemptEncryption" = "NO";
-				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
 				"INFOPLIST_FILE" = "App/Info.plist";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "NO";
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents" = "YES";
 				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait";
 				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
-				"ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES" = "RetroDark RetroLight SlicedDark SlicedLight";
+				"ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES" = "CursorDark RetroDark RetroLight SlicedDark SlicedLight";
 				"ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS" = "YES";
 				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "Accent";
 				"CODE_SIGN_ENTITLEMENTS" = "App/Abcdash.entitlements";
@@ -336,17 +347,16 @@
 				"IPHONEOS_DEPLOYMENT_TARGET" = "18.0";
 				"TARGETED_DEVICE_FAMILY" = "1";
 				"MARKETING_VERSION" = "1.0";
-				"CURRENT_PROJECT_VERSION" = "1";
+				"CURRENT_PROJECT_VERSION" = "2";
 				"INFOPLIST_KEY_CFBundleDisplayName" = "abcdash";
 				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.word-games";
 				"INFOPLIST_KEY_ITSAppUsesNonExemptEncryption" = "NO";
-				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
 				"INFOPLIST_FILE" = "App/Info.plist";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "NO";
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents" = "YES";
 				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait";
 				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
-				"ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES" = "RetroDark RetroLight SlicedDark SlicedLight";
+				"ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES" = "CursorDark RetroDark RetroLight SlicedDark SlicedLight";
 				"ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS" = "YES";
 				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "Accent";
 				"CODE_SIGN_ENTITLEMENTS" = "App/Abcdash.entitlements";

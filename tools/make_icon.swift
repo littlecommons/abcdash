@@ -124,27 +124,24 @@ func writeContents(_ images: [[String: Any]], to folder: String) throws {
     try json.write(to: URL(fileURLWithPath: "\(folder)/Contents.json"))
 }
 
-/// One app icon and the small picture of it for the icon picker. Without a dark version, the same
-/// drawing is used in dark mode, so iOS doesn't recolour it.
-@MainActor func saveIcon(_ name: String, _ light: some View, dark: (some View)? = Never?.none) throws {
+/// One app icon and the small picture of it for the icon picker. The same drawing is also set for
+/// dark mode, so iOS doesn't recolour it.
+@MainActor func saveIcon(_ name: String, _ icon: some View) throws {
     let assets = "App/Assets.xcassets", darkMode = [["appearance": "luminosity", "value": "dark"]]
     for (folder, side) in [("\(name).appiconset", 1024.0), ("\(name)Preview.imageset", 240.0)] {
         let path = "\(assets)/\(folder)", isIcon = side == 1024
         try FileManager.default.createDirectory(atPath: path, withIntermediateDirectories: true)
-        try save(light, side: side, to: "\(path)/\(name).png")
-        if let dark { try save(dark, side: side, to: "\(path)/\(name)-dark.png") }
+        try save(icon, side: side, to: "\(path)/\(name).png")
         let kind: [String: Any] = isIcon ? ["idiom": "universal", "platform": "ios", "size": "1024x1024"] : ["idiom": "universal", "scale": "3x"]
         var images = [kind.merging(["filename": "\(name).png"]) { $1 }]
-        if isIcon || dark != nil {
-            let file = dark == nil ? "\(name).png" : "\(name)-dark.png"
-            images.append(kind.merging(["filename": file, "appearances": darkMode]) { $1 })
-        }
+        if isIcon { images.append(kind.merging(["filename": "\(name).png", "appearances": darkMode]) { $1 }) }
         try writeContents(images, to: path)
     }
 }
 
 try MainActor.assumeIsolated {
-    try saveIcon("AppIcon", Cursor(back: cream, ink: espresso), dark: Cursor(back: espresso, ink: cream))
+    try saveIcon("AppIcon", Cursor(back: cream, ink: espresso))
+    try saveIcon("CursorDark", Cursor(back: espresso, ink: cream))
     try saveIcon("RetroDark", Retro(back: espresso, ink: cream))
     try saveIcon("RetroLight", Retro(back: cream, ink: espresso))
     try saveIcon("SlicedDark", Sliced(back: espresso, ink: cream, dash: chili))

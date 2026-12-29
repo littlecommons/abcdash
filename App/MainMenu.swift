@@ -8,6 +8,7 @@ struct RootView: View {
     let history: RunHistory
     let sync: LeaderboardSync
     let gameCenter: GameCenter
+    let introEnded: Bool
 
     @AppStorage("appearance") private var appearance = Appearance.system
     @Environment(\.scenePhase) private var scenePhase
@@ -33,8 +34,8 @@ struct RootView: View {
         .background { Color.canvas.ignoresSafeArea() }
         .appearance(appearance)
         // Opening a game cancels this, so it can't take the keyboard away from one.
-        .task(id: scenePhase == .active && !isPlaying) {
-            guard scenePhase == .active, !isPlaying else { return }
+        .task(id: introEnded && scenePhase == .active && !isPlaying) {
+            guard introEnded, scenePhase == .active, !isPlaying else { return }
             // Right after the app becomes active, the keyboard would only load halfway.
             guard (try? await Task.sleep(for: .milliseconds(300))) != nil else { return }
             KeyCatcher.preloadKeyboard()
@@ -61,14 +62,16 @@ struct MainMenu: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .safeAreaInset(edge: .bottom) {
-            Text("by littlecommons")
-                .font(.footnote)
-                .foregroundStyle(.quiet)
-                // It always shows, so at the largest text sizes it must not take room from the menu.
-                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-                .padding(.vertical, 8)
-                .frame(maxWidth: .infinity)
-                .background(.canvas)
+            HStack(spacing: 7) {
+                BirdLogo(height: 13, relativeTo: .footnote)
+                Text("by little commons").font(.footnote)
+            }
+            .foregroundStyle(.quiet)
+            // It always shows, so at the largest text sizes it must not take room from the menu.
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .background(.canvas)
         }
         .background(.canvas)
         // Coming back from a game, the keyboard is still leaving. Without this the menu would jump.
@@ -112,18 +115,10 @@ struct MainMenu: View {
         .frame(maxWidth: .infinity)
     }
 
-    /// Only the icon shows. VoiceOver reads the name, and holding the icon shows it large at big text sizes.
     private func link(_ name: LocalizedStringKey, _ image: String, _ action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Label(name, systemImage: image)
-                .labelStyle(.iconOnly)
-                .font(.system(size: 22, weight: .semibold)) // fixed, like its circle
-                .frame(width: 60, height: 60)
-                .background(Color.ink.opacity(0.06), in: .circle)
-                .contentShape(.circle)
-        }
-        .buttonStyle(.plain)
-        .accessibilityShowsLargeContentViewer()
+        Button(action: action) { Label(name, systemImage: image).roundIcon() }
+            .buttonStyle(.plain)
+            .accessibilityShowsLargeContentViewer()
     }
 }
 
