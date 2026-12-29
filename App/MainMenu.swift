@@ -29,7 +29,8 @@ struct RootView: View {
                 .transition(.opacity)
             }
         }
-        .background(.canvas)
+        // Also behind the keyboard, which has rounded corners. A plain `.background(.canvas)` stops above it.
+        .background { Color.canvas.ignoresSafeArea() }
         .appearance(appearance)
         // Opening a game cancels this, so it can't take the keyboard away from one.
         .task(id: scenePhase == .active && !isPlaying) {
