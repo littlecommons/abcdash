@@ -107,7 +107,10 @@ struct LeaderboardContent: View {
             ContentUnavailableView {
                 Label("couldn’t load the leaderboard", systemImage: "exclamationmark.triangle")
             } description: {
-                Text("your times are safe on this iPhone.")
+                VStack(spacing: 4) {
+                    Text("your times are safe on this iPhone.")
+                    Text("using a VPN? try turning it off.")
+                }
             } actions: {
                 Button(action: retry) { Text("try again").mainAction() }
                     .buttonStyle(.plain)

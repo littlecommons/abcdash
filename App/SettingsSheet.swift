@@ -53,6 +53,8 @@ private struct OtherApp: Identifiable {
 
     static let all = [
         OtherApp(name: "demora", tagline: "makes changes to your screen-time rules wait", page: "demora", logo: .demoraLogo, isLogoRounded: true),
+        OtherApp(name: "roce", tagline: "a racing game where the walls make you faster", page: "roce", logo: .roceLogo),
+        OtherApp(name: "ladera", tagline: "a coffee guide to follow while you pour", page: "ladera", logo: .laderaLogo),
         OtherApp(name: "dian", tagline: "a paper-like journal for your days", page: "dian", logo: .dianLogo, isLogoRounded: true),
         OtherApp(name: "dot remote", tagline: "your coffee scale on one calm screen", page: "dot-remote", logo: .dotRemoteLogo),
         OtherApp(name: "so la", tagline: "learn to read sheet music", page: "so-la", logo: .soLaLogo),
