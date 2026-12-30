@@ -117,7 +117,7 @@ Only the free space decides the layout, never the kind of iPhone.
 | Menu | Both modes with their best times, then leaderboard, stats and settings as a row of icons, and the little commons bird with "by little commons" at the bottom (owner's requests, 2026-12-28) |
 | Stats | Best, average of the last 10, number of runs, letters, trend |
 | Stats with no runs / under 5 runs / 1 run | What is missing and how many runs it takes |
-| Settings | auto/light/dark, the six app icons on their own screen, "also by little commons" (the other apps with their logos, built into the app and linked to their web pages, never to the App Store) with a link to the website below it, and contact (abcdash@littlecommons.org), source code and privacy policy as a row of icons at the bottom (owner's requests, 2026-12-28) |
+| Settings | auto/light/dark, the six app icons on their own screen, "also by little commons" (the other apps with their logos, built into the app and linked to their web pages, never to the App Store) with a link to the website below it, and contact (hello@littlecommons.org, with the subject "abcdash"), source code and privacy policy as a row of icons at the bottom (owner's requests, 2026-12-28) |
 | Ready | "type a to start" and the best time, if there is one |
 | Running | Timer, start over, and mistakes once there are any |
 | Finished | Final time, new best or the gap to it, slowest letters, sending status, go again |

@@ -58,6 +58,7 @@ private struct OtherApp: Identifiable {
         OtherApp(name: "dian", tagline: "a paper-like journal for your days", page: "dian", logo: .dianLogo, isLogoRounded: true),
         OtherApp(name: "dot remote", tagline: "your coffee scale on one calm screen", page: "dot-remote", logo: .dotRemoteLogo),
         OtherApp(name: "so la", tagline: "learn to read sheet music", page: "so-la", logo: .soLaLogo),
+        OtherApp(name: "pinza", tagline: "keeps track of your clothes and what needs a wash", page: "pinza", logo: .pinzaLogo),
     ]
 }
 
@@ -111,7 +112,7 @@ struct SettingsSheet: View {
                         .accessibilityHint("Opens the browser")
                     }
                     HStack(spacing: 20) {
-                        Link(destination: URL(string: "mailto:abcdash@littlecommons.org")!) {
+                        Link(destination: URL(string: "mailto:hello@littlecommons.org?subject=abcdash")!) {
                             Label("contact", systemImage: "envelope").roundIcon()
                         }
                         .accessibilityHint("Writes an email")
