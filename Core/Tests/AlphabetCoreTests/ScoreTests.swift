@@ -99,9 +99,15 @@ private final class FakeGameCenter: ScoreSender {
     struct Refused: Error {}
     var isSignedIn = true
     var refuses = false
+    /// False imitates Game Center accepting a time to deliver later.
+    var delivers = true
+    var canLoad = true
+    var shown: [Mode: Int] = [:]
     var sent: [Int] = []
     /// Runs while a send is on its way.
     var duringSend: (() async -> Void)?
+    /// Runs while the leaderboard is being read.
+    var duringLoad: (() async -> Void)?
 
     func send(_ hundredths: Int, for mode: Mode) async throws {
         sent.append(hundredths)
@@ -109,6 +115,15 @@ private final class FakeGameCenter: ScoreSender {
         duringSend = nil
         await hook?()
         if refuses { throw Refused() }
+        if delivers { shown[mode] = min(hundredths, shown[mode] ?? .max) }
+    }
+
+    func shownTime(for mode: Mode) async throws -> Int? {
+        let hook = duringLoad
+        duringLoad = nil
+        await hook?()
+        if !canLoad { throw Refused() }
+        return shown[mode]
     }
 }
 
@@ -247,6 +262,76 @@ private final class FakeGameCenter: ScoreSender {
         sync.sendWaiting()
         await settle()
         #expect(gameCenter.sent == [500, 420] && store.pending(for: .noSpaces) == nil)
+    }
+
+    @Test func aTimeTheLeaderboardDoesNotShowIsKeptAndSentAgain() async {
+        gameCenter.delivers = false
+        var sync = LeaderboardSync(store: store, sender: gameCenter)
+        sync.isOnline = true
+        store.save(420, for: .noSpaces)
+        sync.sendWaiting()
+        await settle()
+        #expect(gameCenter.sent == [420]) // no endless retrying
+        #expect(store.pending(for: .noSpaces) == 420 && sync.status(for: .noSpaces) == .nothingWaiting)
+
+        // Trying again stays quiet, because the player was already told it was sent.
+        gameCenter.refuses = true
+        sync.sendWaiting()
+        #expect(sync.status(for: .noSpaces) == .nothingWaiting)
+        await settle()
+        #expect(store.pending(for: .noSpaces) == 420 && sync.status(for: .noSpaces) == .nothingWaiting)
+
+        gameCenter.refuses = false
+        gameCenter.delivers = true
+        sync = LeaderboardSync(store: store, sender: gameCenter)
+        sync.isOnline = true
+        await settle()
+        #expect(gameCenter.sent == [420, 420, 420] && store.pending(for: .noSpaces) == nil)
+        sync.sendWaiting()
+        await settle()
+        #expect(gameCenter.sent.count == 3)
+    }
+
+    @Test func aTimeIsKeptWhileTheLeaderboardCanNotBeRead() async {
+        gameCenter.canLoad = false
+        let sync = LeaderboardSync(store: store, sender: gameCenter)
+        sync.isOnline = true
+        store.save(420, for: .noSpaces)
+        sync.sendWaiting()
+        await settle()
+        #expect(gameCenter.sent == [420] && store.pending(for: .noSpaces) == 420)
+
+        gameCenter.canLoad = true
+        sync.sendWaiting()
+        await settle()
+        #expect(store.pending(for: .noSpaces) == nil)
+    }
+
+    @Test(arguments: [(400, nil), (420, nil), (500, 420)])
+    func onlyTheSameOrAFasterTimeOnTheLeaderboardCounts(shown: Int, kept: Int?) async {
+        gameCenter.delivers = false
+        gameCenter.shown[.noSpaces] = shown
+        let sync = LeaderboardSync(store: store, sender: gameCenter)
+        sync.isOnline = true
+        store.save(420, for: .noSpaces)
+        sync.sendWaiting()
+        await settle()
+        #expect(store.pending(for: .noSpaces) == kept)
+    }
+
+    @Test func aBetterRunWhileTheLeaderboardIsReadAlsoGoesOut() async {
+        let sync = LeaderboardSync(store: store, sender: gameCenter)
+        sync.isOnline = true
+        store.save(500, for: .noSpaces)
+        gameCenter.duringLoad = { [store] in
+            store.save(420, for: .noSpaces)
+            sync.sendWaiting()
+            #expect(sync.status(for: .noSpaces) == .sending)
+        }
+        sync.sendWaiting()
+        await settle()
+        #expect(gameCenter.sent == [500, 420] && store.pending(for: .noSpaces) == nil)
+        #expect(sync.status(for: .noSpaces) == .nothingWaiting)
     }
 
     @Test func modesAreSentSeparately() async {

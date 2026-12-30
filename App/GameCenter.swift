@@ -26,6 +26,11 @@ final class GameCenter: ScoreSender {
         )
     }
 
+    func shownTime(for mode: Mode) async throws -> Int? {
+        let (mine, _) = try await leaderboard(for: mode).loadEntries(for: [GKLocalPlayer.local], timeScope: .allTime)
+        return mine?.score
+    }
+
     struct Entry: Identifiable, Equatable {
         let id: String
         let rank: Int
@@ -36,12 +41,16 @@ final class GameCenter: ScoreSender {
 
     struct LeaderboardMissing: Error {}
 
-    /// The 50 fastest players, plus the local player when they rank lower.
-    func topTimes(for mode: Mode) async throws -> [Entry] {
+    private func leaderboard(for mode: Mode) async throws -> GKLeaderboard {
         guard let board = try await GKLeaderboard.loadLeaderboards(IDs: [mode.leaderboardID]).first else {
             throw LeaderboardMissing()
         }
-        let (mine, top, _) = try await board.loadEntries(
+        return board
+    }
+
+    /// The 50 fastest players, plus the local player when they rank lower.
+    func topTimes(for mode: Mode) async throws -> [Entry] {
+        let (mine, top, _) = try await leaderboard(for: mode).loadEntries(
             for: .global, timeScope: .allTime, range: NSRange(location: 1, length: 50)
         )
         // Match on more than the player ID, which Game Center doesn't always report the same way.

@@ -5,9 +5,14 @@ import Observation
 public protocol ScoreSender {
     var isSignedIn: Bool { get }
     func send(_ hundredths: Int, for mode: Mode) async throws
+    /// The player's best time as the leaderboard shows it to everyone.
+    func shownTime(for mode: Mode) async throws -> Int?
 }
 
 /// Sends waiting times whenever it can. Nothing in the game ever waits for it.
+///
+/// Game Center can accept a time and deliver it later, for example when a VPN blocks it while the phone
+/// has a connection. So a time is kept, and sent again, until the leaderboard shows it or a faster one.
 @MainActor
 @Observable
 public final class LeaderboardSync {
@@ -24,7 +29,9 @@ public final class LeaderboardSync {
     private var failed: Set<Mode> = []
     /// Modes that got a new reason to send while a send was already on its way.
     @ObservationIgnored private var sendAgain: Set<Mode> = []
-    /// `ScoreStore` isn't observable, so this mirrors which modes have a time waiting.
+    /// Times Game Center accepted that the leaderboard may not show yet. The player sees them as sent.
+    @ObservationIgnored private var accepted: [Mode: Int] = [:]
+    /// `ScoreStore` isn't observable, so this mirrors which modes have a time that wasn't accepted yet.
     private var waiting: Set<Mode>
     @ObservationIgnored private let store: ScoreStore
     @ObservationIgnored private let sender: any ScoreSender
@@ -46,8 +53,9 @@ public final class LeaderboardSync {
     /// Starts sending in the background and returns straight away. Safe to call at any time.
     public func sendWaiting() {
         for mode in Mode.allCases {
-            if store.pending(for: mode) != nil { waiting.insert(mode) }
-            guard waiting.contains(mode), sender.isSignedIn else { continue }
+            let time = store.pending(for: mode)
+            if time != nil && time != accepted[mode] { waiting.insert(mode) }
+            guard time != nil || waiting.contains(mode), sender.isSignedIn else { continue }
             guard !sending.contains(mode) else {
                 sendAgain.insert(mode)
                 continue
@@ -63,18 +71,23 @@ public final class LeaderboardSync {
         while let time = store.pending(for: mode) {
             sendAgain.remove(mode)
             let startedOnline = isOnline
-            var accepted = true
+            var wasAccepted = true
             do {
                 try await sender.send(time, for: mode)
             } catch {
-                accepted = false
+                wasAccepted = false
             }
-            // Game Center can accept a score offline and deliver it later. Keep our copy until it
-            // has been accepted with a connection. Sending a time twice is harmless.
-            if startedOnline && isOnline && accepted {
-                store.markSent(time, for: mode)
+            if startedOnline && isOnline && wasAccepted {
+                accepted[mode] = time
+                if store.pending(for: mode) == time { waiting.remove(mode) }
+                if let shown = try? await sender.shownTime(for: mode), shown <= time {
+                    store.markSent(time, for: mode)
+                }
+                // Not shown yet: leave it for the next time there is a reason to send. Sending a time
+                // twice is harmless.
+                if store.pending(for: mode) == time && !sendAgain.contains(mode) { break }
             } else if !sendAgain.contains(mode) {
-                if !accepted { failed.insert(mode) }
+                if !wasAccepted { failed.insert(mode) }
                 break
             }
         }

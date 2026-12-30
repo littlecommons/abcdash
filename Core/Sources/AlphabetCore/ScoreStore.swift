@@ -19,7 +19,7 @@ public struct ScoreStore {
         believable(defaults.object(forKey: bestKey(mode)) as? Int, mode)
     }
 
-    /// The best time the leaderboard hasn't accepted yet. Anything not signed by this phone, for this
+    /// The best time the leaderboard hasn't shown yet. Anything not signed by this phone, for this
     /// mode, reads as "no time".
     public func pending(for mode: Mode) -> Int? {
         signingKey().flatMap { pending(for: mode, key: $0) }

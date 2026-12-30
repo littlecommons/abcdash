@@ -29,8 +29,8 @@ No iPhone Simulator is installed and the iPhone wasn't connected, so none of thi
 ## Known limits
 - Very large text stops growing at the first accessibility size on the game screen.
 - The app is in English only.
-- Times belong to the phone, not to a Game Center account. If two people share a phone, an unsent time
-  goes to whoever signs in next.
+- Times belong to the phone, not to a Game Center account. If two people share a phone, a time the
+  leaderboard doesn't show yet goes to whoever signs in next.
 - Cheating is hard for a normal player, not impossible. See "Cheating" below.
 
 ## Review fixes (2026-12-27)

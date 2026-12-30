@@ -39,15 +39,17 @@ only here.
 ## 4. Offline and leaderboard
 - The game, timing and personal bests never touch the network.
 - Leaderboards use Game Center, one per mode, lowest time first.
-- Every counted run goes into a small queue on the phone that keeps the best unsent
-  time per mode. An entry leaves the queue only after Game Center accepts it while the
-  phone is online.
+- Every counted run goes into a small queue on the phone that keeps one time per mode: the best one the
+  leaderboard doesn't show yet. An entry leaves the queue only when the leaderboard shows the player that
+  time or a faster one. Until then it is sent again whenever the queue is tried, which is harmless.
+- Being accepted isn't enough, because Game Center can accept a time to deliver later. A VPN can block it
+  while the phone counts as online. The app says "sent" once a time is accepted (owner's request, 2026-12-29).
 - The queue is tried after a run, on sign-in, when the connection returns, and when the
   app comes back to the foreground.
 - Apple says Game Center handles offline submission itself and asks games not to submit
   at startup. Our queue exists for what the docs don't cover: a player who hasn't signed
-  in yet, or a submission that returns an error. With nothing unsent, nothing is
-  submitted at startup.
+  in yet, a submission that returns an error, or one that was accepted but never arrived.
+  With nothing in the queue, nothing is submitted at startup.
   ([Apple's guidance](https://developer.apple.com/documentation/gamekit/creating-engaging-challenges-from-leaderboards))
 - The Game Center sign-in screen never appears by itself. It opens from the leaderboard.
 

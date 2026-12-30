@@ -11,6 +11,7 @@ enum Snapshots {
     private struct NoConnection: ScoreSender {
         let isSignedIn = false
         func send(_ hundredths: Int, for mode: Mode) async throws {}
+        func shownTime(for mode: Mode) async throws -> Int? { nil }
     }
 
     private static let suite = "snapshots.\(ProcessInfo.processInfo.processIdentifier)"
@@ -78,6 +79,7 @@ enum Snapshots {
             ("board-3-times", board(.times((1...12).map {
                 .init(id: "\($0)", rank: $0, name: "Player \($0)", hundredths: 280 + $0 * 17, isMe: $0 == 4)
             }))),
+            ("board-4-failed", board(.failed)),
         ]
     }
 
